@@ -51,7 +51,7 @@ export class Set extends SetSn {
     this.#stxFg_p.registCsscHandler(this.#onStxFgCssc);
     this.#errTd_p.registCsscHandler(this.#onErrTdCssc);
   }
-  unobserveTheme() {
+  #unobserveOwnTheme() {
     this.#stxFg_p.removeCsscHandler(this.#onStxFgCssc);
     this.#errTd_p.removeCsscHandler(this.#onErrTdCssc);
   }
@@ -130,9 +130,10 @@ export class Set extends SetSn {
     }
     return this.lastTk$ = retTk;
   }
+  /*49|||||||||||||||||||||||||||||||||||||||||||*/
 
   readonly stx_hln = `${this.class_id}_stx`;
-  get #stx_hl(): Highlight {
+  get #stx_hl_1(): Highlight {
     this.hl_a$ ??= [];
     return this.hl_a$[0] ??= new Highlight();
   }
@@ -141,7 +142,7 @@ export class Set extends SetSn {
   }
 
   readonly err_hln = `${this.class_id}_err`;
-  get #err_hl(): Highlight {
+  get #err_hl_1(): Highlight {
     this.hl_a$ ??= [];
     return this.hl_a$[1] ??= new Highlight();
   }
@@ -177,8 +178,8 @@ export class Set extends SetSn {
     }
 
     /*#static*/ if (!DENO) {
-      CSS.highlights.set(this.stx_hln, this.#stx_hl);
-      CSS.highlights.set(this.err_hln, this.#err_hl);
+      CSS.highlights.set(this.stx_hln, this.#stx_hl_1);
+      CSS.highlights.set(this.err_hln, this.#err_hl_1);
 
       document.body.style.setProperty(this.#stxFg_pn, this.#stxFg_p.cssc);
       document.body.style.setProperty(this.#errTd_pn, this.#errTd_p.cssc);
@@ -210,7 +211,7 @@ export class Set extends SetSn {
   }
 
   override destructor(): void {
-    this.unobserveTheme();
+    this.#unobserveOwnTheme();
 
     /*#static*/ if (!DENO) {
       const css_ = document[$CSS];
@@ -237,7 +238,7 @@ export class Set extends SetSn {
   }
   /*49|||||||||||||||||||||||||||||||||||||||||||*/
 
-  protected override clrHighlight_impl$(): false {
+  protected override clrOwnHighlight$(): false {
     for (
       let tk_ = this.frstToken_1;
       tk_.value === SetTok.paren_open;
@@ -248,27 +249,18 @@ export class Set extends SetSn {
       tk_.value === SetTok.paren_cloz;
       tk_ = tk_.prevToken_$!
     ) tk_.revERan();
-    if (this.unparenSet instanceof Token) this.unparenSet.revERan();
-
     this.#clr_stx_hl();
+
+    if (this.unparenSet instanceof Token) this.unparenSet.revERan();
     this.#clr_err_hl();
     return false;
   }
 
-  protected override setHighlight_impl$(
+  protected override setOwnHighlight$(
     eranr_x: ERanr,
     frstLidx_x: lnum_t,
     lastLidx_x: lnum_t,
   ): boolean {
-    if (
-      this.sntLastLidx_1 < frstLidx_x || lastLidx_x < this.sntFrstLidx_1 ||
-      this.#paren === 0 && !this.isErr
-    ) {
-      return this.clrHighlight_impl$();
-    }
-
-    this.#clr_stx_hl();
-    this.#clr_err_hl();
     let highlighted = false, hld;
 
     const unparenFrstTk = this.#unparenSet instanceof Token
@@ -283,7 +275,7 @@ export class Set extends SetSn {
         tk_ !== unparenFrstTk;
         tk_ = tk_.nextToken_$!
       ) {
-        hld = tk_.setHl_$(this.#stx_hl, eranr_x, frstLidx_x, lastLidx_x);
+        hld = tk_.setHl_$(this.#stx_hl_1, eranr_x, frstLidx_x, lastLidx_x);
         highlighted ||= hld;
       }
       for (
@@ -291,7 +283,7 @@ export class Set extends SetSn {
         tk_ !== unparenLastTk;
         tk_ = tk_.prevToken_$!
       ) {
-        hld = tk_.setHl_$(this.#stx_hl, eranr_x, frstLidx_x, lastLidx_x);
+        hld = tk_.setHl_$(this.#stx_hl_1, eranr_x, frstLidx_x, lastLidx_x);
         highlighted ||= hld;
       }
     }
@@ -301,7 +293,7 @@ export class Set extends SetSn {
         assert(this.unparenSet instanceof Token);
       }
       hld = (this.unparenSet as SetTk)
-        .setHl_$(this.#err_hl, eranr_x, frstLidx_x, lastLidx_x);
+        .setHl_$(this.#err_hl_1, eranr_x, frstLidx_x, lastLidx_x);
       highlighted ||= hld;
     }
     if (this.hasErrMsg(ErrMsg.set_no_cloz_paren)) {
@@ -321,7 +313,7 @@ export class Set extends SetSn {
         i--;
         tk_ = tk_.nextToken_$!
       ) {
-        hld = tk_.setHl_$(this.#err_hl, eranr_x, frstLidx_x, lastLidx_x);
+        hld = tk_.setHl_$(this.#err_hl_1, eranr_x, frstLidx_x, lastLidx_x);
         highlighted ||= hld;
       }
     }
@@ -340,7 +332,7 @@ export class Set extends SetSn {
         i--;
         tk_ = tk_.prevToken_$!
       ) {
-        hld = tk_.setHl_$(this.#err_hl, eranr_x, frstLidx_x, lastLidx_x);
+        hld = tk_.setHl_$(this.#err_hl_1, eranr_x, frstLidx_x, lastLidx_x);
         highlighted ||= hld;
       }
     }

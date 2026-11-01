@@ -68,7 +68,7 @@ export class Rel extends SetSn {
     this.#snErrTd_p.registCsscHandler(this.#onSnErrTdCssc);
     this.#cplTd_p.registCsscHandler(this.#onCplTdCssc);
   }
-  unobserveTheme() {
+  #unobserveOwnTheme() {
     this.#stxFg_p.removeCsscHandler(this.#onStxFgCssc);
     this.#tkErrTd_p.removeCsscHandler(this.#onTkErrTdCssc);
     this.#snErrTd_p.removeCsscHandler(this.#onSnErrTdCssc);
@@ -145,9 +145,10 @@ export class Rel extends SetSn {
       ? sntLastTk(this.#rel)
       : this.jnr_1;
   }
+  /*49|||||||||||||||||||||||||||||||||||||||||||*/
 
   readonly stx_hln = `${this.class_id}_stx`;
-  get #stx_hl(): Highlight {
+  get #stx_hl_1(): Highlight {
     this.hl_a$ ??= [];
     return this.hl_a$[0] ??= new Highlight();
   }
@@ -156,7 +157,7 @@ export class Rel extends SetSn {
   }
 
   readonly tkErr_hln = `${this.class_id}_tkErr`;
-  get #tkErr_hl(): Highlight {
+  get #tkErr_hl_1(): Highlight {
     this.hl_a$ ??= [];
     return this.hl_a$[1] ??= new Highlight();
   }
@@ -165,7 +166,7 @@ export class Rel extends SetSn {
   }
 
   readonly snErr_hln = `${this.class_id}_snErr`;
-  get #snErr_hl(): Highlight {
+  get #snErr_hl_1(): Highlight {
     this.hl_a$ ??= [];
     return this.hl_a$[2] ??= new Highlight();
   }
@@ -174,7 +175,7 @@ export class Rel extends SetSn {
   }
 
   readonly cpl_hln = `${this.class_id}_cpl`;
-  get #cpl_hl(): Highlight {
+  get #cpl_hl_1(): Highlight {
     this.hl_a$ ??= [];
     return this.hl_a$[3] ??= new Highlight();
   }
@@ -233,10 +234,10 @@ export class Rel extends SetSn {
     if (!s_ || !r_ || !t_) this.setErr({ msg: ErrMsg.set_rel_no_srt });
 
     /*#static*/ if (!DENO) {
-      CSS.highlights.set(this.stx_hln, this.#stx_hl);
-      CSS.highlights.set(this.tkErr_hln, this.#tkErr_hl);
-      CSS.highlights.set(this.snErr_hln, this.#snErr_hl);
-      CSS.highlights.set(this.cpl_hln, this.#cpl_hl);
+      CSS.highlights.set(this.stx_hln, this.#stx_hl_1);
+      CSS.highlights.set(this.tkErr_hln, this.#tkErr_hl_1);
+      CSS.highlights.set(this.snErr_hln, this.#snErr_hl_1);
+      CSS.highlights.set(this.cpl_hln, this.#cpl_hl_1);
 
       document.body.style.setProperty(this.#stxFg_pn, this.#stxFg_p.cssc);
       document.body.style.setProperty(this.#tkErrTd_pn, this.#tkErrTd_p.cssc);
@@ -278,7 +279,7 @@ export class Rel extends SetSn {
   }
 
   override destructor(): void {
-    this.unobserveTheme();
+    this.#unobserveOwnTheme();
 
     /*#static*/ if (!DENO) {
       const css_ = document[$CSS];
@@ -322,39 +323,32 @@ export class Rel extends SetSn {
   }
   /*49|||||||||||||||||||||||||||||||||||||||||||*/
 
-  protected override clrHighlight_impl$(): false {
+  protected override clrOwnHighlight$(): false {
     this.jnr_1.revERan();
     this.jnr_2?.revERan();
+    this.#clr_stx_hl();
+
     if (this.#src instanceof Token) this.#src.revERan();
     if (this.#rel instanceof Token) this.#rel.revERan();
     if (this.#tgt instanceof Token) this.#tgt.revERan();
-    this.revERan();
-
-    this.#clr_stx_hl();
     this.#clr_tkErr_hl();
+
+    this.revERan();
     this.#clr_snErr_hl();
     this.#clr_cpl_hl();
     return false;
   }
 
-  protected override setHighlight_impl$(
+  protected override setOwnHighlight$(
     eranr_x: ERanr,
     frstLidx_x: lnum_t,
     lastLidx_x: lnum_t,
   ): boolean {
-    if (this.sntLastLidx_1 < frstLidx_x || lastLidx_x < this.sntFrstLidx_1) {
-      return this.clrHighlight_impl$();
-    }
-
-    this.#clr_stx_hl();
-    this.#clr_tkErr_hl();
-    this.#clr_snErr_hl();
-    this.#clr_cpl_hl();
     let highlighted = false, hld;
 
-    hld = this.jnr_1.setHl_$(this.#stx_hl, eranr_x, frstLidx_x, lastLidx_x);
+    hld = this.jnr_1.setHl_$(this.#stx_hl_1, eranr_x, frstLidx_x, lastLidx_x);
     highlighted ||= hld;
-    hld = this.jnr_2?.setHl_$(this.#stx_hl, eranr_x, frstLidx_x, lastLidx_x);
+    hld = this.jnr_2?.setHl_$(this.#stx_hl_1, eranr_x, frstLidx_x, lastLidx_x);
     highlighted ||= !!hld;
 
     if (
@@ -362,7 +356,12 @@ export class Rel extends SetSn {
       this.#src.value !== SetTok.asterisk &&
       this.#src.value !== SetTok.question
     ) {
-      hld = this.#src.setHl_$(this.#tkErr_hl, eranr_x, frstLidx_x, lastLidx_x);
+      hld = this.#src.setHl_$(
+        this.#tkErr_hl_1,
+        eranr_x,
+        frstLidx_x,
+        lastLidx_x,
+      );
       highlighted ||= hld;
     }
     if (
@@ -370,7 +369,12 @@ export class Rel extends SetSn {
       this.#rel.value !== SetTok.asterisk &&
       this.#rel.value !== SetTok.question
     ) {
-      hld = this.#rel.setHl_$(this.#tkErr_hl, eranr_x, frstLidx_x, lastLidx_x);
+      hld = this.#rel.setHl_$(
+        this.#tkErr_hl_1,
+        eranr_x,
+        frstLidx_x,
+        lastLidx_x,
+      );
       highlighted ||= hld;
     }
     if (
@@ -378,7 +382,12 @@ export class Rel extends SetSn {
       this.#tgt.value !== SetTok.asterisk &&
       this.#tgt.value !== SetTok.question
     ) {
-      hld = this.#tgt.setHl_$(this.#tkErr_hl, eranr_x, frstLidx_x, lastLidx_x);
+      hld = this.#tgt.setHl_$(
+        this.#tkErr_hl_1,
+        eranr_x,
+        frstLidx_x,
+        lastLidx_x,
+      );
       highlighted ||= hld;
     }
 
@@ -386,11 +395,11 @@ export class Rel extends SetSn {
       this.hasErrMsg(ErrMsg.set_rel_no_srt) ||
       this.hasErrMsg(ErrMsg.set_rel_no_2nd)
     ) {
-      hld = this.setHl_$(this.#snErr_hl, eranr_x, frstLidx_x, lastLidx_x);
+      hld = this.setHl_$(this.#snErr_hl_1, eranr_x, frstLidx_x, lastLidx_x);
       highlighted ||= hld;
     }
 
-    hld = this.setHl_$(this.#cpl_hl, eranr_x, frstLidx_x, lastLidx_x);
+    hld = this.setHl_$(this.#cpl_hl_1, eranr_x, frstLidx_x, lastLidx_x);
     if (hld) {
       document.body.style.setProperty(
         this.#cplTuo_pn,

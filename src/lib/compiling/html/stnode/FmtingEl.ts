@@ -27,6 +27,7 @@ export class FmtingEl extends CtnrEl {
     this.nestCat$ = NestCat.formatting;
   }
   /**
+   * @package
    * @const @param insmod_x
    * @const @param tk_x
    */
@@ -75,11 +76,14 @@ export class FmtingEl extends CtnrEl {
         // ret.proto = _x;
         _x.clone = ret;
       }
-      return ret;
+    } else {
+      ret = /*#static*/ DEBUG
+        ? fail("Should not run here!")
+        : FmtingEl.mock(insmod_x, tk_);
     }
-    return /*#static*/ DEBUG
-      ? fail("Should not run here!")
-      : FmtingEl.mock(insmod_x, tk_);
+
+    ret.observeTheme();
+    return ret;
   }
 }
 /*64----------------------------------------------------------*/
@@ -87,6 +91,7 @@ export class FmtingEl extends CtnrEl {
 /** @final */
 export class A_El extends FmtingEl {
   /**
+   * @package
    * @const @param insmod_x
    * @const @param tk_x
    */
@@ -99,6 +104,7 @@ export class A_El extends FmtingEl {
 /** @final */
 export class B_El extends FmtingEl {
   /**
+   * @package
    * @const @param insmod_x
    * @const @param tk_x
    */
@@ -111,6 +117,7 @@ export class B_El extends FmtingEl {
 /** @final */
 export class Code_El extends FmtingEl {
   /**
+   * @package
    * @const @param insmod_x
    * @const @param tk_x
    */
@@ -123,6 +130,7 @@ export class Code_El extends FmtingEl {
 /** @final */
 export class I_El extends FmtingEl {
   /**
+   * @package
    * @const @param insmod_x
    * @const @param tk_x
    */
@@ -135,6 +143,7 @@ export class I_El extends FmtingEl {
 /** @final */
 export class Em_El extends FmtingEl {
   /**
+   * @package
    * @const @param insmod_x
    * @const @param tk_x
    */
@@ -147,6 +156,7 @@ export class Em_El extends FmtingEl {
 /** @final */
 export class S_El extends FmtingEl {
   /**
+   * @package
    * @const @param insmod_x
    * @const @param tk_x
    */
@@ -159,6 +169,7 @@ export class S_El extends FmtingEl {
 /** @final */
 export class Small_El extends FmtingEl {
   /**
+   * @package
    * @const @param insmod_x
    * @const @param tk_x
    */
@@ -171,6 +182,7 @@ export class Small_El extends FmtingEl {
 /** @final */
 export class Strong_El extends FmtingEl {
   /**
+   * @package
    * @const @param insmod_x
    * @const @param tk_x
    */
@@ -183,6 +195,7 @@ export class Strong_El extends FmtingEl {
 /** @final */
 export class U_El extends FmtingEl {
   /**
+   * @package
    * @const @param insmod_x
    * @const @param tk_x
    */

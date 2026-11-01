@@ -269,7 +269,10 @@ export class Token<T extends Tok = BaseTok> extends Snt {
 
   /** @final @implement */
   syncERan(eranr_x: ERanr): ERan {
-    return eranr_x.getERanOf(Ranval.fromRan(this.ran_$), this.eran$);
+    return eranr_x.getERanOf(
+      Ranval.fromRan(this.ran_$),
+      this.getERan$(eranr_x.id),
+    );
   }
 
   /**

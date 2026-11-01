@@ -20,7 +20,7 @@ Object.assign(test_o, { bufr, lexr } as Partial<TestO>);
 
 const init_ = (text_x?: string | string[]) => {
   lexr.reset_Lexr();
-  bufr.repl_actr.init(lexr);
+  bufr.getReplActr("set").init(lexr);
 
   if (text_x) repl(rv(0, 0), text_x);
 };
@@ -244,7 +244,7 @@ describe("SetLexr.lex()", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
 
-    test_o.bufr.refresh_Bufr("d#01JYJG7E7EHJ07RDT4QRE18AJXef");
+    test_o.bufr.refresh_Bufr({ txt: "d#01JYJG7E7EHJ07RDT4QRE18AJXef" });
     assertEquals(lexr.curLexTk_$._Repr_(), [
       [
         "strtBdry[0-0)",

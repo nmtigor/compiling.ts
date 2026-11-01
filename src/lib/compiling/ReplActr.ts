@@ -3,6 +3,7 @@
  * @license MIT
  ******************************************************************************/
 
+import type { Id_t } from "@fe-lib/alias_v.ts";
 import { createActor, setup } from "@xstate";
 import { INOUT } from "../../preNs.ts";
 import { assert } from "../util.ts";
@@ -14,11 +15,27 @@ import { BufrReplState } from "./alias.ts";
 
 /** @final */
 export class ReplActr {
+  static #ID = 0 as Id_t;
+  readonly id = ++ReplActr.#ID as Id_t;
+  /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
+
   readonly #bufr;
+
+  /* #lexr */
   #lexr: Lexr<any> | undefined;
+  get lexr_$() {
+    return this.#lexr;
+  }
+
+  get #lexrBufr() {
+    return this.#lexr?.bufr;
+  }
+  /* ~ */
+
   #pazr: Pazr<any> | undefined;
-  //jjjj TOCLEANUP
-  // #tfmr: Tfmr | undefined;
+  // get #pazrBufr() {
+  //   return this.#pazr?.bufr;
+  // }
 
   /* "states" use literal names "idle", "preRepl", ... rather then
   `BufrReplState[BufrReplState.idle]`, ..., because otherwise xstate graph can
@@ -100,7 +117,7 @@ export class ReplActr {
     /*#static*/ if (INOUT) {
       assert(!this.#inited_ReplActr);
       assert(!lexr_x || lexr_x.bufr === this.#bufr);
-      assert(!pazr_x || lexr_x && pazr_x.lexr === lexr_x);
+      assert(!pazr_x || pazr_x.lexr === lexr_x);
       //jjjj TOCLEANUP
       // assert(!tfmr_x || tfmr_x.bufr === this.#bufr);
     }
@@ -114,7 +131,7 @@ export class ReplActr {
     this.#inited_ReplActr = true;
   }
 
-  fina() {
+  fina(): this {
     this.#lexr = undefined;
     this.#pazr = undefined;
     //jjjj TOCLEANUP
@@ -123,15 +140,19 @@ export class ReplActr {
     this.#actr.stop();
 
     this.#inited_ReplActr = false;
+    return this;
   }
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 
   /**
    * If called multiple times with the same `_x`, it will only run once.
+   * @const @param st_x
    */
-  to(_x: BufrReplState) {
+  to(st_x: BufrReplState): void {
+    if (!this.#inited_ReplActr || this.#bufr !== this.#lexrBufr) return;
+
     this.#actr.send({
-      type: `TO ${BufrReplState[_x] as keyof typeof BufrReplState}`,
+      type: `TO ${BufrReplState[st_x] as keyof typeof BufrReplState}`,
     });
     // debugger;
   }

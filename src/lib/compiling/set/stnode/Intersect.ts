@@ -3,14 +3,7 @@
  * @license MIT
  ******************************************************************************/
 
-import type { ERanr } from "@fe-edt/ERan.ts";
-import type { lnum_t } from "@fe-lib/alias.ts";
-import type { Cssc } from "@fe-lib/color/alias.ts";
-import { Pale } from "@fe-lib/color/Pale.ts";
-import { $CSS } from "@fe-lib/symbols.ts";
-import { DENO } from "@fe-src/preNs.ts";
 import type { SetTk } from "../../Token.ts";
-import { ErrMsg, paleMock } from "../../util.ts";
 import { Oprec } from "../alias.ts";
 import type { SetPazr } from "../SetPazr.ts";
 import { BinaryOp } from "./BinaryOp.ts";
@@ -19,38 +12,8 @@ import type { Set } from "./Set.ts";
 
 /** @final */
 export class Intersect extends BinaryOp {
-  /* Pale */
-  #errTd_p = /*#static*/ DENO ? paleMock : Pale.get("cpl.set.errTd");
-  #onErrTdCssc = (_x: Cssc) => {
-    /*#static*/ if (!DENO) {
-      document.body.style.setProperty(this.#errTd_pn, _x);
-    }
-  };
-
-  override observeTheme() {
-    super.observeTheme();
-    this.#errTd_p.registCsscHandler(this.#onErrTdCssc);
-  }
-  override unobserveTheme() {
-    super.unobserveTheme();
-    this.#errTd_p.removeCsscHandler(this.#onErrTdCssc);
-  }
-  /* ~ */
-  /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
-
   override readonly op = "∩";
   static override readonly oprec = Oprec.intersect;
-
-  readonly err_hln = `${this.class_id}_err`;
-  get #err_hl(): Highlight {
-    this.hl_a$ ??= [];
-    return this.hl_a$[2] ??= new Highlight();
-  }
-  #clr_err_hl(): void {
-    this.hl_a$?.at(2)?.clear();
-  }
-
-  readonly #errTd_pn = `--${this.class_id}-errTd`;
 
   private constructor(
     pazr_x: SetPazr,
@@ -58,26 +21,7 @@ export class Intersect extends BinaryOp {
     opTk_x: SetTk,
     rhs_x: Set | undefined,
   ) {
-    super(pazr_x, lhs_x, opTk_x);
-    if (rhs_x) {
-      rhs_x.attachTo_$(this);
-      this.rhs$ = rhs_x;
-    } else {
-      this.setErr({ msg: ErrMsg.set_intersect_no_rhs });
-    }
-
-    /*#static*/ if (!DENO) {
-      CSS.highlights.set(this.err_hln, this.#err_hl);
-
-      document.body.style.setProperty(this.#errTd_pn, this.#errTd_p.cssc);
-
-      document[$CSS].insertRule(
-        `::highlight(${this.err_hln}) {
-          text-decoration: var(${this.#errTd_pn}) wavy underline;
-          text-underline-offset: .2em;
-        }`,
-      );
-    }
+    super(pazr_x, lhs_x, opTk_x, rhs_x);
 
     this.ensureBdries();
   }
@@ -96,41 +40,6 @@ export class Intersect extends BinaryOp {
     const ret = new Intersect(pazr_x, lhs_x, opTk_x, rhs_x);
     ret.observeTheme();
     return ret;
-  }
-
-  override destructor(): void {
-    this.unobserveTheme();
-
-    /*#static*/ if (!DENO) {
-      document[$CSS].deleteSelector(
-        `::highlight(${this.err_hln})`,
-      );
-
-      document.body.style.removeProperty(this.#errTd_pn);
-
-      CSS.highlights.delete(this.err_hln);
-    }
-
-    super.destructor();
-  }
-  /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
-
-  protected override setHighlight_impl$(
-    eranr_x: ERanr,
-    frstLidx_x: lnum_t,
-    lastLidx_x: lnum_t,
-  ): boolean {
-    if (!super.setHighlight_impl$(eranr_x, frstLidx_x, lastLidx_x)) {
-      return false;
-    }
-
-    this.#clr_err_hl();
-
-    if (this.hasErrMsg(ErrMsg.set_intersect_no_rhs)) {
-      this.setHl_$(this.#err_hl, eranr_x, frstLidx_x, lastLidx_x);
-    }
-
-    return true;
   }
 }
 /*80--------------------------------------------------------------------------*/

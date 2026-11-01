@@ -5,7 +5,8 @@
 
 import type { Ranval } from "@fe-cpl/Ranval.ts";
 import { INOUT } from "../../preNs.ts";
-import { type loff_t, LOG_cssc, type uint } from "../alias.ts";
+import { LOG_cssc } from "../alias.ts";
+import type { loff_t, uint } from "../alias.ts";
 import type { Id_t } from "../alias_v.ts";
 import { $ovlap } from "../symbols.ts";
 import { assert } from "../util.ts";
@@ -412,6 +413,7 @@ export const g_eran_fac = new ERanFac_();
 
 /** ERan getter */
 export type ERanr = {
+  id: Id_t;
   getERanOf(rv_x: Ranval, retEran_x?: ERan): ERan;
 };
 /*80--------------------------------------------------------------------------*/

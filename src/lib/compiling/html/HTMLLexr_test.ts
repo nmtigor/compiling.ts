@@ -21,7 +21,7 @@ import { _sortErrs_ } from "./util.ts";
 
 const bufr = new Bufr();
 const lexr = HTMLLexr.create(bufr);
-const pazr = lexr.pazr_$;
+const pazr = lexr.pazr;
 Object.assign(test_o, { bufr, lexr, pazr } as Partial<TestO>);
 Stnode.FilterDepth = 100;
 
@@ -38,7 +38,7 @@ const init_ = (
   lexr.reset_Lexr();
   lexr.state_$ = state_x;
   lexr.lastTagname_$ = lastTagname_x;
-  bufr.repl_actr.init(lexr);
+  bufr.getReplActr("html").init(lexr);
 
   if (text_x !== undefined) repl(rv(0, 0), text_x);
 };
@@ -160,7 +160,7 @@ describe("Compiling in body", () => {
       [],
     ]);
     assertEquals(lexr.isErr, false);
-    assertEquals(pazr._root_?._toHTML_(), [
+    assertEquals(pazr.root?._toHTML_(), [
       "| <!DOCTYPE html>",
       "| <html>",
       "|   <head>",
@@ -185,7 +185,7 @@ describe("Compiling in body", () => {
       [],
     ]);
     assertEquals(lexr.isErr, false);
-    assertEquals(pazr._root_?._toHTML_(), [
+    assertEquals(pazr.root?._toHTML_(), [
       "| <!DOCTYPE html>",
       "| <html>",
       "|   <head>",

@@ -22,6 +22,13 @@ import { SetSn } from "./SetSn.ts";
 /** @final */
 export class Key extends SetSn {
   /* Pale */
+  #fg_p = /*#static*/ DENO ? paleMock : Pale.get("edt.Edtr.fg");
+  #onFgCssc = (_x: Cssc) => {
+    /*#static*/ if (!DENO) {
+      document.body.style.setProperty(this.#fg_pn, _x);
+    }
+  };
+
   #cplTd_p = /*#static*/ DENO ? paleMock : Pale.get("cpl.set.cplTd");
   #onCplTdCssc = (_x: Cssc) => {
     /*#static*/ if (!DENO) {
@@ -30,9 +37,11 @@ export class Key extends SetSn {
   };
 
   observeTheme() {
+    this.#fg_p.registCsscHandler(this.#onFgCssc);
     this.#cplTd_p.registCsscHandler(this.#onCplTdCssc);
   }
-  unobserveTheme() {
+  #unobserveOwnTheme() {
+    this.#fg_p.removeCsscHandler(this.#onFgCssc);
     this.#cplTd_p.removeCsscHandler(this.#onCplTdCssc);
   }
   /* ~ */
@@ -54,9 +63,10 @@ export class Key extends SetSn {
   override get lastToken_1(): SetTk {
     return this.lastTk$ ??= this.children.at(-1)!.lastToken_1;
   }
+  /*49|||||||||||||||||||||||||||||||||||||||||||*/
 
   readonly cpl_hln = `${this.class_id}_cpl`;
-  get #cpl_hl(): Highlight {
+  get #cpl_hl_1(): Highlight {
     this.hl_a$ ??= [];
     return this.hl_a$[0] ??= new Highlight();
   }
@@ -64,6 +74,7 @@ export class Key extends SetSn {
     this.hl_a$?.at(0)?.clear();
   }
 
+  readonly #fg_pn = `--${this.class_id}-fg`;
   readonly #cplTd_pn = `--${this.class_id}-cplTd`;
   readonly #cplTuo_pn = `--${this.class_id}-cplTuo`;
 
@@ -77,12 +88,22 @@ export class Key extends SetSn {
     for (const sn of sns_x) sn.attachTo_$(this);
 
     /*#static*/ if (!DENO) {
-      CSS.highlights.set(this.cpl_hln, this.#cpl_hl);
+      CSS.highlights.set(this.cpl_hln, this.#cpl_hl_1);
 
+      document.body.style.setProperty(this.#fg_pn, this.#fg_p.cssc);
       document.body.style.setProperty(this.#cplTd_pn, this.#cplTd_p.cssc);
 
+      /*jjjj Why set `color` explicitly:
+      When two `Range` objects share an exact boundary (i.e.,
+      `Range1.endOffset === Range2.startOffset` in the same text node), Blink's
+      text painting pipeline incorrectly includes the boundary
+      character/position in the rendering tree for the adjacent pseudo-element,
+      or bleeds inherited CSS properties (like `color` or `text-decoration`)
+      into the neighboring boundary target. */
       document[$CSS].insertRule(
         `::highlight(${this.cpl_hln}) {
+          color: var(${this.#fg_pn});
+
           text-decoration: var(${this.#cplTd_pn}) underline ${Tdt}em;
           text-underline-offset: var(${this.#cplTuo_pn});
         }`,
@@ -100,13 +121,14 @@ export class Key extends SetSn {
   }
 
   override destructor(): void {
-    this.unobserveTheme();
+    this.#unobserveOwnTheme();
 
     /*#static*/ if (!DENO) {
       document[$CSS].deleteSelector(
         `::highlight(${this.cpl_hln})`,
       );
 
+      document.body.style.removeProperty(this.#fg_pn);
       document.body.style.removeProperty(this.#cplTd_pn);
       document.body.style.removeProperty(this.#cplTuo_pn);
 
@@ -136,22 +158,20 @@ export class Key extends SetSn {
   }
   /*49|||||||||||||||||||||||||||||||||||||||||||*/
 
-  protected override clrHighlight_impl$(): false {
+  protected override clrOwnHighlight$(): false {
     this.revERan();
     this.#clr_cpl_hl();
     return false;
   }
 
-  protected override setHighlight_impl$(
+  protected override setOwnHighlight$(
     eranr_x: ERanr,
     frstLidx_x: lnum_t,
     lastLidx_x: lnum_t,
   ): boolean {
-    this.#clr_cpl_hl();
     let highlighted = false, hld;
 
-    hld = this
-      .setHl_$(this.#cpl_hl, eranr_x, frstLidx_x, lastLidx_x);
+    hld = this.setHl_$(this.#cpl_hl_1, eranr_x, frstLidx_x, lastLidx_x);
     if (hld) {
       document.body.style.setProperty(
         this.#cplTuo_pn,

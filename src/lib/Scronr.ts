@@ -345,7 +345,7 @@ export abstract class Scronr<C extends Coo> extends HTMLVuu<C, HTMLDivElement> {
    * Called by subclasses
    *
    * This method does not have to be called, i.e., it could be the state that
-   * `!#scrolrInited`, `#scrolr` are not set.
+   * `!#scrolrInited`, and `#scrolr` are not set.
    *
    * @final
    * @headconst @param scrolr_x
@@ -371,8 +371,8 @@ export abstract class Scronr<C extends Coo> extends HTMLVuu<C, HTMLDivElement> {
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 
   /**
-   * Could be called during `writingMode_mo` callbacks. Since its `active: true`,
-   * so `writingMode` is new.
+   * Could be called during `writingMode_mo` callbacks. Since it is
+   * `active: true`, so `writingMode` is new.
    *
    * `in( this.#scrolrInited)`
    *
@@ -664,6 +664,12 @@ export abstract class Scronr<C extends Coo> extends HTMLVuu<C, HTMLDivElement> {
     //   );
     // }
     if (!this.el$.isConnected || !this.#scrolrInited) return;
+
+    /* Otherwise, updating `Scrobar_.strtMax` could be bypassed. (see
+    `Scrobar_.show()`) */
+    this.scrobarB$.hide_$();
+    this.scrobarI$.hide_$();
+
     //jjjj TOCLEANUP
     // if (this.#suppressRefreshOnce) {
     //   this.#suppressRefreshOnce = false;
@@ -983,13 +989,13 @@ abstract class Scrod_<C extends Coo> extends HTMLVuu<C, HTMLDivElement> {
   get shown() {
     return this.#shown;
   }
-  show() {
+  show(): void {
     if (this.#shown) return;
 
     this.el$.style.display = "revert";
     this.#shown = true;
   }
-  hide_$() {
+  hide_$(): void {
     if (!this.#shown) return;
 
     this.el$.style.display = "none";
@@ -1160,7 +1166,6 @@ abstract class Scrobar_<C extends Coo> extends HTMLVuu<C, HTMLDivElement> {
     this.el$.style.display = "revert";
 
     this.setStrtMax$();
-    // console.log({ strt: this.strt, strtMax: this.strtMax });
     if (this.strt$ > this.strtMax) this.strt = this.strtMax;
     this.shown$ = true;
   }

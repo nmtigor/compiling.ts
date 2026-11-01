@@ -999,6 +999,16 @@ export default [
     }],
     "cidx": 0,
   }],
+  ["lib.ResizPop", {
+    "coors": [{
+      "axes": ["Tertiary"],
+      "qm_a": [[[["rgb", [[0, 255], [0, 255], [0, 255]]]], [{
+        "channel": "a",
+        "value": 0.5,
+      }]]],
+    }],
+    "cidx": 0,
+  }],
   ["lib.DragPoprect.ol", {
     "coors": [{
       "axes": ["Outline Variant"],
@@ -1307,6 +1317,13 @@ export default [
     "cidx": 0,
   }],
   ["cpl.set.Rel.stxFg", {
+    "coors": [{
+      "axes": ["Primary"],
+      "qm_a": [[[["rgb", [[0, 255], [0, 255], [0, 255]]]], []]],
+    }],
+    "cidx": 0,
+  }],
+  ["cpl.html.Elment.stxFg", {
     "coors": [{
       "axes": ["Primary"],
       "qm_a": [[[["rgb", [[0, 255], [0, 255], [0, 255]]]], []]],

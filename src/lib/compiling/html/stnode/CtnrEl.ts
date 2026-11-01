@@ -20,19 +20,20 @@ import type { Proins } from "./Proins.ts";
 
 /** non-`TextCat.void` Elment */
 export abstract class CtnrEl extends Elment {
-  readonly ctnr_$;
+  /** @private */
+  readonly _ctnr;
 
   override get children(): (Elment | Proins)[] {
-    return this.ctnr_$.children;
+    return this._ctnr.children;
   }
 
   /** @implement */
   get frstToken_1() {
-    return this.frstTk$ ??= this.ctnr_$.frstToken_1;
+    return this.frstTk$ ??= this._ctnr.frstToken_1;
   }
   /** @implement */
   get lastToken_1() {
-    return this.lastTk$ ??= this.ctnr_$.lastToken_1;
+    return this.lastTk$ ??= this._ctnr.lastToken_1;
   }
   /*49|||||||||||||||||||||||||||||||||||||||||||*/
 
@@ -43,7 +44,7 @@ export abstract class CtnrEl extends Elment {
    */
   constructor(insmod_x: Insmod, tagname_x: string, tk_x: HTMLTk) {
     super(insmod_x, tagname_x, tk_x.value === HTMLTok.tag ? tk_x : undefined);
-    this.ctnr_$ = new HTMLCtnrImpl(this, tk_x);
+    this._ctnr = new HTMLCtnrImpl(this, tk_x);
     //jjjj TOCLEANUP
     // tk_x.htmlSn_$ = this;
 
@@ -79,7 +80,7 @@ export abstract class CtnrEl extends Elment {
       return ret += this.gathrAllTks(unrelTk_ss_x);
     }
 
-    ret += this.ctnr_$
+    ret += this._ctnr
       .gathrUnrelSub(drtStrtLoc_x, drtStopLoc_x, unrelTk_ss_x, unrelSn_ss_x);
     return ret;
   }
@@ -88,7 +89,7 @@ export abstract class CtnrEl extends Elment {
 export interface CtnrEl extends Elment, HTMLCtnr {}
 composite({
   tgtClass: CtnrEl,
-  tgtField: "ctnr_$",
+  tgtField: "_ctnr",
   srcClass: HTMLCtnrImpl,
   ignrdKey: ["children", "frstToken_1", "lastToken_1", ...HTMLCtnrIgnrdKeys],
 });
@@ -96,13 +97,18 @@ composite({
 
 /** @final */
 export class Unknown_El extends CtnrEl {
+  private constructor(insmod_x: Insmod, tagname_x: string, opntagTk_x: HTMLTk) {
+    super(insmod_x, tagname_x, opntagTk_x);
+  }
   /**
    * @const @param insmod_x
    * @const @param tagname_x
    * @const @param opntagTk_x
    */
-  constructor(insmod_x: Insmod, tagname_x: string, opntagTk_x: HTMLTk) {
-    super(insmod_x, tagname_x, opntagTk_x);
+  static create(insmod_x: Insmod, tagname_x: string, opntagTk_x: HTMLTk) {
+    const ret = new Unknown_El(insmod_x, tagname_x, opntagTk_x);
+    ret.observeTheme();
+    return ret;
   }
 }
 /*80--------------------------------------------------------------------------*/

@@ -4,12 +4,21 @@
  ******************************************************************************/
 
 import type { Bufr } from "@fe-cpl/Bufr.ts";
+import type { Lexr } from "@fe-cpl/Lexr.ts";
 import type { Line } from "@fe-cpl/Line.ts";
 import { Ranval, RanvalMo } from "@fe-cpl/Ranval.ts";
 import { _TRACE, CYPRESS, DEBUG, EDTR, INOUT, RESIZ } from "../../preNs.ts";
 import { LastCb_i, Moo } from "../Moo.ts";
 import { Scrolr, Scronr } from "../Scronr.ts";
-import type { BufrDir, CSSStyle, int, lnum_t, uint, unum } from "../alias.ts";
+import type {
+  BufrDir,
+  CSSStyle,
+  int,
+  ldt_t,
+  lnum_t,
+  uint,
+  unum,
+} from "../alias.ts";
 import { LOG_cssc, MouseButton, WritingDir, WritingMode } from "../alias.ts";
 import type { Id_t, Ts_t } from "../alias_v.ts";
 import { Pale } from "../color/Pale.ts";
@@ -90,7 +99,7 @@ export abstract class EdtrBase<CI extends EdtrBaseCI = EdtrBaseCI>
     this.#fg_p.registCsscHandler(this.#onFgCssc);
     this.#bg_p.registCsscHandler(this.#onBgCssc);
   }
-  override unobserveTheme() {
+  #unobserveOwnTheme() {
     this.#fg_p.removeCsscHandler(this.#onFgCssc);
     this.#bg_p.removeCsscHandler(this.#onBgCssc);
   }
@@ -192,7 +201,7 @@ export abstract class EdtrBase<CI extends EdtrBaseCI = EdtrBaseCI>
   destructor(): void {
     if (this.#destroyed) return;
 
-    this.unobserveTheme();
+    this.#unobserveOwnTheme();
 
     this.#destroyed = true;
   }
@@ -343,10 +352,10 @@ export abstract class EdtrBaseScrolr<CI extends EdtrBaseCI = EdtrBaseCI>
 
   /** @const @param lidx_x */
   @traceOut(_TRACE)
-  #codeLidx(lidx_x: lnum_t): void {
+  private _codeLidx(lidx_x: lnum_t): void {
     /*#static*/ if (_TRACE) {
       console.log(
-        `${trace.indent}>>>>>>> ${this.class_id}.#codeLidx( lidx_x: ${lidx_x}) >>>>>>>`,
+        `${trace.indent}>>>>>>> ${this.class_id}._codeLidx( lidx_x: ${lidx_x}) >>>>>>>`,
       );
       console.log(
         `${trace.dent}${lidx_x} in  [${this.strtLidx$},${this.stopLidx$})?`,
@@ -371,7 +380,7 @@ export abstract class EdtrBaseScrolr<CI extends EdtrBaseCI = EdtrBaseCI>
    * @const @param lidx_x
    */
   eline_1(lidx_x: lnum_t): ELineBase {
-    this.#codeLidx(lidx_x);
+    this._codeLidx(lidx_x);
     const ret = this.elidx_m$.get(lidx_x)!;
     /*#static*/ if (DEBUG) { if (!ret) debugger; }
     return ret;
@@ -531,16 +540,16 @@ export abstract class EdtrBaseScrolr<CI extends EdtrBaseCI = EdtrBaseCI>
   readonly richScrole_el = div().assignStylo({ display: "none" });
   /*49|||||||||||||||||||||||||||||||||||||||||||*/
 
-  /* bufr */
+  /* bufr$ */
   protected bufr$!: Bufr;
   get bufr() {
     return this.bufr$;
   }
-  /* ~ */
 
   override get bufrDir(): BufrDir {
     return this.bufr$.dir;
   }
+  /* ~ */
 
   //kkkk What about wrap for PRItmFmt other than txt?
   /** @final */
@@ -549,6 +558,19 @@ export abstract class EdtrBaseScrolr<CI extends EdtrBaseCI = EdtrBaseCI>
   get wrap(): boolean {
     return this.wrap_mo.val;
   }
+
+  /* lexr$ */
+  protected abstract lexr$: Lexr<any> | undefined;
+  /** @final */
+  get lexr(): Lexr<any> | undefined {
+    return this.lexr$;
+  }
+
+  /** `in( this.lexr$)` */
+  get dtBLoff(): ldt_t {
+    return this.lexr$!.dtLoff;
+  }
+  /* ~ */
 
   /* #bcr */
   #bcr: DOMRect | undefined;
@@ -584,7 +606,7 @@ export abstract class EdtrBaseScrolr<CI extends EdtrBaseCI = EdtrBaseCI>
     const ts_ = Date.now() as Ts_t;
     if (ts_ < this.#lastVF_ts + VFPulse) return;
 
-    this.#codeLidx(retC_x.ranval.focusLidx);
+    this._codeLidx(retC_x.ranval.focusLidx);
     this.host.scrollScrolrContain(retC_x.bcr_1, VFMrgin);
 
     this.#lastVF_ts = ts_;
@@ -855,7 +877,7 @@ export abstract class EdtrBaseScrolr<CI extends EdtrBaseCI = EdtrBaseCI>
     //   this.ci.offAlignChange = (handler_x) =>
     //     this.dir_mo$.removeHandler(handler_x);
 
-    this.on("pointerup", this.#onPointerUp.bind(this));
+    this.on("pointerup", this._onPointerUp_EdtrBaseScrolr);
     // this.host.slidrB.on("pointerdown", () => this.active = false);
   }
 
@@ -1376,8 +1398,7 @@ export abstract class EdtrBaseScrolr<CI extends EdtrBaseCI = EdtrBaseCI>
     }
     if (!this.el$.isConnected) return;
 
-    this.invalidate_bcr()
-      .refreshCarets();
+    this.invalidate_bcr().refreshCarets();
   }
   // _onResiz_() {
   //   return this._onResiz();
@@ -1467,11 +1488,12 @@ export abstract class EdtrBaseScrolr<CI extends EdtrBaseCI = EdtrBaseCI>
    * @see {@linkcode EdtrScrolr._onPointerUp()}
    * @haedconst @param evt_x
    */
+  @bind
   @traceOut(_TRACE)
-  #onPointerUp(evt_x: PointerEvent) {
+  private _onPointerUp_EdtrBaseScrolr(evt_x: PointerEvent) {
     /*#static*/ if (_TRACE) {
       console.log(
-        `${trace.indent}>>>>>>> ${this.class_id}.#onPointerUp() >>>>>>>`,
+        `${trace.indent}>>>>>>> ${this.class_id}._onPointerUp_EdtrBaseScrolr() >>>>>>>`,
       );
     }
     if (evt_x.button === MouseButton.Main) {

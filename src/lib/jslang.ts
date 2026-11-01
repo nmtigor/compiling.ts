@@ -625,14 +625,22 @@ Reflect.defineProperty(Float64Array.prototype, "eql", {
 
 declare global {
   interface Map<K, V> {
+    hasValue(val_x: V): boolean;
     /** Same as {@linkcode getOrInsert()} */
-    upsert(key: K, defaultValue: V): V;
-    // /** Same as {@linkcode getOrInsertComputed()} */
-    // upsertComputed(key: K, callback: (key: K) => V): V;
+    upsertv(key: K, defaultValue: V): V;
+    /** Same as {@linkcode getOrInsertComputed()} */
+    upsertcb(key: K, callback: (key: K) => V): V;
   }
 }
 
-Reflect.defineProperty(Map.prototype, "upsert", {
+Map.prototype.hasValue = function (this, val_x) {
+  for (const val of this) {
+    if (val === val_x) return true;
+  }
+  return false;
+};
+
+Reflect.defineProperty(Map.prototype, "upsertv", {
   value: function <K, V>(this: Map<K, V>, key: K, defaultValue: V) {
     if ((this as any).getOrInsert) {
       return (this as any).getOrInsert(key, defaultValue);
@@ -645,6 +653,25 @@ Reflect.defineProperty(Map.prototype, "upsert", {
     return defaultValue;
   },
   /* Reflect.getOwnPropertyDescriptor(Map.prototype, "getOrInsert") */
+  configurable: true,
+  enumerable: false,
+  writable: true,
+});
+
+Reflect.defineProperty(Map.prototype, "upsertcb", {
+  value: function <K, V>(this: Map<K, V>, key: K, callback: (key: K) => V) {
+    if ((this as any).getOrInsertComputed) {
+      return (this as any).getOrInsertComputed(key, callback);
+    }
+
+    if (this.has(key)) {
+      return this.get(key);
+    }
+    const defaultValue = callback(key);
+    this.set(key, defaultValue);
+    return defaultValue;
+  },
+  /* Reflect.getOwnPropertyDescriptor(Map.prototype, "getOrInsertComputed") */
   configurable: true,
   enumerable: false,
   writable: true,

@@ -481,16 +481,16 @@ export class HTMLPazr extends Pazr<HTMLTok> {
     return this.lexr$.insScandTk_$(retTk);
   }
 
-  protected override root$: Doment | undefined = undefined;
-  get _root_() {
-    return this.root$;
+  declare protected root$: Doment | undefined;
+  override get root() {
+    return this.root$ as Doment | undefined;
   }
-  override get root(): Doment {
+  get root_1(): Doment {
     return this.root$ ??= new Doment();
   }
 
   override get drtSn(): HTMLSn {
-    this.drtSn_$ ??= this.root;
+    this.drtSn_$ ??= this.root_1;
     return this.drtSn_$ as HTMLSn;
   }
 
@@ -566,6 +566,7 @@ export class HTMLPazr extends Pazr<HTMLTok> {
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 
   #drtenCtnr(): HTMLSn {
+    if (!this.drtSn_$) this.root$ = undefined; //!
     const drtSn = this.drtSn;
     if (!drtSn.isRoot) {
       this.#ctnr = drtSn.parent as CtnrEl | Doment;
@@ -671,7 +672,7 @@ export class HTMLPazr extends Pazr<HTMLTok> {
     const else_ = () => {
       this.#opnels.push(
         this.#insEl(
-          new HTML_El(
+          HTML_El.create(
             this.#insmod,
             this.#insDumpTkAftr(
               tip_0.snt_a.length ? tip_0.lastToken_1 : this.lexr$.frstLexTk,
@@ -698,7 +699,7 @@ export class HTMLPazr extends Pazr<HTMLTok> {
       /* no-ops */
     } else if (tk_x.openTag("html")) {
       this.#opnels.push(
-        this.#insEl(new HTML_El(this.#insmod, tk_x), tip_0),
+        this.#insEl(HTML_El.create(this.#insmod, tk_x), tip_0),
       );
 
       this.#insmod = Insmod.before_head;
@@ -727,7 +728,7 @@ export class HTMLPazr extends Pazr<HTMLTok> {
     const else_ = () => {
       this.#opnels.push(
         this.#head = this.#insEl(
-          new Head_El(this.#insmod, this.#insDumpTkAftr(tip_0.lastToken_1)),
+          Head_El.create(this.#insmod, this.#insDumpTkAftr(tip_0.lastToken_1)),
           tip_0,
         ),
       );
@@ -751,7 +752,7 @@ export class HTMLPazr extends Pazr<HTMLTok> {
       this.#paz_in_body(tk_x);
     } else if (tk_x.openTag("head")) {
       this.#opnels.push(
-        this.#head = this.#insEl(new Head_El(this.#insmod, tk_x), tip_0),
+        this.#head = this.#insEl(Head_El.create(this.#insmod, tk_x), tip_0),
       );
 
       this.#insmod = Insmod.in_head;
@@ -943,7 +944,10 @@ export class HTMLPazr extends Pazr<HTMLTok> {
     const else_ = () => {
       this.#opnels.push(
         this.#insEl(
-          new Body_El(this.#insmod, this.#insDumpTkAftr(this.#tip.lastToken_1)),
+          Body_El.create(
+            this.#insmod,
+            this.#insDumpTkAftr(this.#tip.lastToken_1),
+          ),
           tip_0,
         ),
       );
@@ -967,7 +971,7 @@ export class HTMLPazr extends Pazr<HTMLTok> {
       this.#paz_in_body(tk_x);
     } else if (tk_x.openTag("body")) {
       this.#opnels.push(
-        this.#insEl(new Body_El(this.#insmod, tk_x), tip_0),
+        this.#insEl(Body_El.create(this.#insmod, tk_x), tip_0),
       );
 
       this.#insmod = Insmod.in_body;
@@ -1293,7 +1297,10 @@ export class HTMLPazr extends Pazr<HTMLTok> {
         });
         this.#opnels.push(
           this.#insEl(
-            new P_El(this.#insmod, this.#insDumpTkAftr(this.#tip.lastToken_1)),
+            P_El.create(
+              this.#insmod,
+              this.#insDumpTkAftr(this.#tip.lastToken_1),
+            ),
             tip_0,
           ),
         );
@@ -1652,7 +1659,7 @@ export class HTMLPazr extends Pazr<HTMLTok> {
       this.#opnels.clozTo_exclu("table", "template");
       this.#opnels.push(
         this.#insEl(
-          new Colgroup_El(
+          Colgroup_El.create(
             this.#insmod,
             this.#insDumpTkAftr(this.#tip.lastToken_1),
           ),
@@ -1673,7 +1680,7 @@ export class HTMLPazr extends Pazr<HTMLTok> {
       this.#opnels.clozTo_exclu("table", "template");
       this.#opnels.push(
         this.#insEl(
-          new Tbody_El(
+          Tbody_El.create(
             this.#insmod,
             this.#insDumpTkAftr(this.#tip.lastToken_1),
           ),
@@ -1923,7 +1930,10 @@ export class HTMLPazr extends Pazr<HTMLTok> {
       this.#opnels.clozTo_exclu(...thbf, "template");
       this.#opnels.push(
         this.#insEl(
-          new Tr_El(this.#insmod, this.#insDumpTkAftr(this.#tip.lastToken_1)),
+          Tr_El.create(
+            this.#insmod,
+            this.#insDumpTkAftr(this.#tip.lastToken_1),
+          ),
           this.#tip,
         ),
       );
@@ -2385,7 +2395,7 @@ export class HTMLPazr extends Pazr<HTMLTok> {
         break;
       }
       case Insmod.before_html: {
-        const el_ = new HTML_El(
+        const el_ = HTML_El.create(
           this.#insmod,
           this.#insDumpTkAftr(
             tip_0.snt_a.length ? tip_0.lastToken_1 : this.lexr$.frstLexTk,
@@ -2401,7 +2411,10 @@ export class HTMLPazr extends Pazr<HTMLTok> {
       case Insmod.before_head: {
         this.#opnels.push(
           this.#head = this.#insEl(
-            new Head_El(this.#insmod, this.#insDumpTkAftr(tip_0.lastToken_1)),
+            Head_El.create(
+              this.#insmod,
+              this.#insDumpTkAftr(tip_0.lastToken_1),
+            ),
             tip_0,
           ),
         );
@@ -2430,7 +2443,10 @@ export class HTMLPazr extends Pazr<HTMLTok> {
       case Insmod.after_head: {
         this.#opnels.push(
           this.#insEl(
-            new Body_El(this.#insmod, this.#insDumpTkAftr(tip_0.lastToken_1)),
+            Body_El.create(
+              this.#insmod,
+              this.#insDumpTkAftr(tip_0.lastToken_1),
+            ),
             tip_0,
           ),
         );

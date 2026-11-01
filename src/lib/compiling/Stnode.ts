@@ -5,9 +5,10 @@
 
 import type { ERan, ERanr } from "@fe-edt/ERan.ts";
 import { INOUT, PRF } from "../../preNs.ts";
-import type { id_t, int, lnum_t, loff_t, uint } from "../alias.ts";
+import type { int, lnum_t, loff_t, uint } from "../alias.ts";
 import type { Ts_t } from "../alias_v.ts";
 import { assert, fail, out } from "../util.ts";
+import type { SortedSet } from "../util/SortedSet.ts";
 import { g_count } from "../util/performance.ts";
 import { BaseTok } from "./BaseTok.ts";
 import type { Loc } from "./Loc.ts";
@@ -18,7 +19,6 @@ import type { Token } from "./Token.ts";
 import type { Tok } from "./alias.ts";
 import type { _OldInfo_, SortedSnt_id } from "./util.ts";
 import { SortedSn_depth, SortedSn_id } from "./util.ts";
-import type { SortedIdo, SortedSet } from "../util/SortedSet.ts";
 /*80--------------------------------------------------------------------------*/
 
 type Depth_ = uint | -1;
@@ -432,6 +432,7 @@ export abstract class Stnode<T extends Tok = BaseTok> extends Snt {
   /* hl_a$ */
   hl_a$?: Highlight[];
 
+  /** including children */
   #highlighted?: boolean;
   /* ~ */
 
@@ -469,7 +470,7 @@ export abstract class Stnode<T extends Tok = BaseTok> extends Snt {
         this.sntLastLidx_1,
         this.sntStopLoff,
       ),
-      this.eran$,
+      this.getERan$(eranr_x.id),
     );
   }
 
@@ -877,32 +878,37 @@ export abstract class Stnode<T extends Tok = BaseTok> extends Snt {
   }
   /*49|||||||||||||||||||||||||||||||||||||||||||*/
 
-  /** Call `Token.revERan()` on specific Token's */
-  protected clrHighlight_impl$(): false {
+  /**
+   * Clear Highlight of self only, excluding children.\
+   * Called when `this` does not touch `[ frstLidx_x, lastLidx_x ].`
+   */
+  protected clrOwnHighlight$(): false {
     return false;
   }
   /**
+   * Called when `this` does not touch `[ frstLidx_x, lastLidx_x ]`.\
    * `out( this.#highlighted === false)`
    * @final
    * @return `#highlighted`
    */
   clrHighlight(): false {
     if (this.#highlighted) {
-      this.clrHighlight_impl$();
+      this.clrOwnHighlight$();
       this.children?.forEach((c) => c.clrHighlight());
     }
     return this.#highlighted = false;
   }
 
   /**
-   * Assign `Token.eran$` on specific Token's, then add Range's to `hl_a$`\
+   * Set Highlight of self only, excluding children.\
+   * `this` touches `[ frstLidx_x, lastLidx_x ]`.\
    * `in( _frstLidx_x <= _lastLidx_x)`
    * @headconst @param eranr_x
    * @const @param _frstLidx_x
    * @const @param _lastLidx_x
    * @return Highlighted or not
    */
-  protected setHighlight_impl$(
+  protected setOwnHighlight$(
     _eranr_x: ERanr,
     _frstLidx_x: lnum_t,
     _lastLidx_x: lnum_t,
@@ -923,13 +929,12 @@ export abstract class Stnode<T extends Tok = BaseTok> extends Snt {
     frstLidx_x: lnum_t,
     lastLidx_x: lnum_t,
   ): boolean {
-    const frstLidx = this.sntFrstLidx_1;
-    if (lastLidx_x < frstLidx) return this.clrHighlight();
-    const lastLidx = this.sntLastLidx_1;
-    if (lastLidx < frstLidx_x) return this.clrHighlight();
+    if (this.sntLastLidx_1 < frstLidx_x || lastLidx_x < this.sntFrstLidx_1) {
+      return this.clrHighlight();
+    }
 
     this.#highlighted = this
-      .setHighlight_impl$(eranr_x, frstLidx_x, lastLidx_x);
+      .setOwnHighlight$(eranr_x, frstLidx_x, lastLidx_x);
     this.children?.forEach((c) => {
       const hl_ = c.setHighlight(eranr_x, frstLidx_x, lastLidx_x);
       this.#highlighted ||= hl_;

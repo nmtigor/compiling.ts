@@ -12,7 +12,6 @@ import {
   isDecimalDigit,
   isHexDigit,
 } from "../../util/string.ts";
-import { BaseTok } from "../BaseTok.ts";
 import type { Line } from "../Line.ts";
 import type { Loc } from "../Loc.ts";
 import type { MdextTk } from "../Token.ts";

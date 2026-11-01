@@ -10,8 +10,8 @@ import "../dom.ts";
 /*80--------------------------------------------------------------------------*/
 /* Event */
 
-export const stopPropagation = (evt_x: Event) => evt_x.stopPropagation();
-export const preventDefault = (evt_x: Event) => evt_x.preventDefault();
+export const preventDefault = (evt: Event) => evt.preventDefault();
+export const stopPropagation = (evt: Event) => evt.stopPropagation();
 
 export const onWheel = (el_x: Element) => {
   return (evt_x: WheelEvent) => {

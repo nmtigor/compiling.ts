@@ -27,7 +27,7 @@ Object.assign(test_o, { bufr, lexr, pazr } as Partial<TestO>);
 
 const init_ = (text_x?: string | string[]) => {
   lexr.reset_Lexr();
-  bufr.repl_actr.init(lexr);
+  bufr.getReplActr("txt").init(lexr);
 
   if (text_x) repl(rv(0, 0), text_x);
 };
@@ -123,7 +123,7 @@ const sectionTest_m = (p_testfile_x: string) => {
       // hr_1 = performance.now();
       init_(markdown);
       // hr_ += performance.now() - hr_1;
-      assertEquals(pazr._root_?._toHTML_(lexr), expected);
+      assertEquals(pazr.root?._toHTML_(lexr), expected);
     }]);
   }
   return ret;
@@ -192,10 +192,10 @@ describe("Compiling Paragraph", () => {
     // tkId_a_1 = lexr._tkId_a_;
     // console.log("🚀 ~ it ~ tkId_a_1:", tkId_a_1)
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<p>abc", "1234", "xyz</p>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -232,10 +232,10 @@ describe("Compiling Paragraph", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<p>ac", "1234", "xyz</p>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), [
@@ -284,17 +284,17 @@ describe("Compiling Paragraph", () => {
     // tkId_a_1 = lexr._tkId_a_;
     // console.log("🚀 ~ it ~ tkId_a_1:", tkId_a_1)
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<p>abc", "123", "xyz4</p>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
       "Paragraph,1 [ text[2-0,2-3), text[4-0,4-3) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -330,10 +330,10 @@ describe("Compiling Paragraph", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<p>abc", "123", "xyz</p>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -370,17 +370,17 @@ describe("Compiling Paragraph", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<p>4abc", "123", "xyz</p>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
       "Paragraph,1,iS [ text[6-0,6-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -415,10 +415,10 @@ describe("Compiling Paragraph", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<p>abc", "123", "xyz</p>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), [
@@ -449,8 +449,8 @@ describe("Compiling Paragraph", () => {
       [],
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
-    assertEquals(pazr._root_?._toHTML_(lexr), ["<p>p", "n</p>"].join("\n"));
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertEquals(pazr.root?._toHTML_(lexr), ["<p>p", "n</p>"].join("\n"));
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, true);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -474,8 +474,8 @@ describe("Compiling Paragraph", () => {
       [],
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
-    assertEquals(pazr._root_?._toHTML_(lexr), ["<p>p", "n</p>"].join("\n"));
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertEquals(pazr.root?._toHTML_(lexr), ["<p>p", "n</p>"].join("\n"));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -501,10 +501,10 @@ describe("Compiling Paragraph", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr._relexd_, true);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
@@ -528,13 +528,13 @@ describe("Compiling Paragraph", () => {
       [],
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
-    assertEquals(pazr._root_?._toHTML_(lexr), ["<p>p", "n</p>"].join("\n"));
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertEquals(pazr.root?._toHTML_(lexr), ["<p>p", "n</p>"].join("\n"));
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1), text[2-0,2-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
@@ -557,8 +557,8 @@ describe("Compiling Paragraph", () => {
       [],
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
-    assertEquals(pazr._root_?._toHTML_(lexr), ["<p>p", "n</p>"].join("\n"));
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertEquals(pazr.root?._toHTML_(lexr), ["<p>p", "n</p>"].join("\n"));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -582,8 +582,8 @@ describe("Compiling Paragraph", () => {
       [],
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
-    assertEquals(pazr._root_?._toHTML_(lexr), ["<p>p", "n</p>"].join("\n"));
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertEquals(pazr.root?._toHTML_(lexr), ["<p>p", "n</p>"].join("\n"));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -636,13 +636,13 @@ describe("Compiling BlockQuote", () => {
       assertEquals(tkId_a_1[10], tkId_a[10]);
       assertEquals(tkId_a_1[11], tkId_a[11]);
       assertEquals(
-        pazr._root_?._toHTML_(lexr),
+        pazr.root?._toHTML_(lexr),
         /* deno-fmt-ignore */ [
           "<blockquote>", "<p>p</p>", "<p>abc", "1234", "xyz</p>", "<p>n</p>",
           "</blockquote>", 
         ].join("\n"),
       );
-      assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0)?._c_(1));
+      assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0)?._c_(1));
       assertEquals(lexr._relexd_, false);
       assertEquals(pazr.reusdSn_ss_$._repr_(), []);
       assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -699,20 +699,20 @@ describe("Compiling BlockQuote", () => {
       assertEquals(tkId_a_1[10], tkId_a[10]);
       assertEquals(tkId_a_1[11], tkId_a[11]);
       assertEquals(
-        pazr._root_?._toHTML_(lexr),
+        pazr.root?._toHTML_(lexr),
         /* deno-fmt-ignore */ [
           "<blockquote>", "<p>p</p>", "<p>ac", "1234", "xyz</p>", "<p>n</p>",
           "</blockquote>",
         ].join("\n"),
       );
-      assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+      assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
       assertEquals(lexr._relexd_, false);
       assertEquals(pazr.reusdSn_ss_$._repr_(), [
         "Paragraph,2,iS [ text[0-2,0-3) ]",
         "Paragraph,2,iS [ text[6-2,6-3) ]",
       ]);
-      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
-      assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(0)?._c_(2));
+      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
+      assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(0)?._c_(2));
       assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
       assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
         "block_quote_marker[0-0,0-1)",
@@ -770,25 +770,25 @@ describe("Compiling BlockQuote", () => {
       assertEquals(tkId_a_1[10], tkId_a[10]);
       assertEquals(tkId_a_1[11], tkId_a[11]);
       assertEquals(
-        pazr._root_?._toHTML_(lexr),
+        pazr.root?._toHTML_(lexr),
         /* deno-fmt-ignore */ [
           "<blockquote>", "<p>p</p>", "<p>abc", "123", "xyz4</p>", "<p>n</p>",
           "</blockquote>",
         ].join("\n"),
       );
-      assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+      assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
       assertEquals(lexr._relexd_, false);
       assertEquals(pazr.reusdSn_ss_$._repr_(), [
         "Paragraph,2,iS [ text[0-2,0-3) ]",
         "Paragraph,2 [ text[2-2,2-5), text[4-2,4-5) ]",
         "Paragraph,2,iS [ text[6-2,6-3) ]",
       ]);
-      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
+      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
       assertNotStrictEquals(
         pazr.reusdSn_ss_$.at(1),
-        pazr._root_?._c_(0)?._c_(1),
+        pazr.root?._c_(0)?._c_(1),
       );
-      assertStrictEquals(pazr.reusdSn_ss_$.at(2), pazr._root_?._c_(0)?._c_(2));
+      assertStrictEquals(pazr.reusdSn_ss_$.at(2), pazr.root?._c_(0)?._c_(2));
       assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
       assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
         "block_quote_marker[0-0,0-1)",
@@ -843,20 +843,20 @@ describe("Compiling BlockQuote", () => {
       assertEquals(tkId_a_1[10], tkId_a[10]);
       assertEquals(tkId_a_1[11], tkId_a[11]);
       assertEquals(
-        pazr._root_?._toHTML_(lexr),
+        pazr.root?._toHTML_(lexr),
         /* deno-fmt-ignore */ [
           "<blockquote>", "<p>p</p>", "<p>abc", "123", "xyz</p>", "<p>n</p>",
           "</blockquote>",
         ].join("\n"),
       );
-      assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+      assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
       assertEquals(lexr._relexd_, false);
       assertEquals(pazr.reusdSn_ss_$._repr_(), [
         "Paragraph,2,iS [ text[0-2,0-3) ]",
         "Paragraph,2,iS [ text[6-2,6-3) ]",
       ]);
-      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
-      assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(0)?._c_(2));
+      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
+      assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(0)?._c_(2));
       assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
       assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
         "block_quote_marker[0-0,0-1)",
@@ -902,20 +902,20 @@ describe("Compiling BlockQuote", () => {
       assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
       // tkId_a_1 = lexr._tkId_a_;
       assertEquals(
-        pazr._root_?._toHTML_(lexr),
+        pazr.root?._toHTML_(lexr),
         /* deno-fmt-ignore */ [
           "<blockquote>", "<p>p</p>", "<p>4abc", "123", "xyz</p>", "<p>n</p>",
           "</blockquote>",
         ].join("\n"),
       );
-      assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+      assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
       assertEquals(lexr._relexd_, false);
       assertEquals(pazr.reusdSn_ss_$._repr_(), [
         "Paragraph,2,iS [ text[0-2,0-3) ]",
         "Paragraph,2,iS [ text[6-2,6-3) ]",
       ]);
-      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
-      assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(0)?._c_(2));
+      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
+      assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(0)?._c_(2));
       assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
       assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
         "block_quote_marker[0-0,0-1)",
@@ -963,20 +963,20 @@ describe("Compiling BlockQuote", () => {
       assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
       // tkId_a_1 = lexr._tkId_a_;
       assertEquals(
-        pazr._root_?._toHTML_(lexr),
+        pazr.root?._toHTML_(lexr),
         /* deno-fmt-ignore */ [
           "<blockquote>", "<p>p</p>", "<p>abc", "123", "xyz</p>", "<p>n</p>",
           "</blockquote>",
         ].join("\n"),
       );
-      assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+      assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
       assertEquals(lexr._relexd_, false);
       assertEquals(pazr.reusdSn_ss_$._repr_(), [
         "Paragraph,2,iS [ text[0-2,0-3) ]",
         "Paragraph,2,iS [ text[6-2,6-3) ]",
       ]);
-      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
-      assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(0)?._c_(2));
+      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
+      assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(0)?._c_(2));
       assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
       assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
         "block_quote_marker[0-0,0-1)",
@@ -1018,15 +1018,15 @@ describe("Compiling BlockQuote", () => {
       ]);
       assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
       assertEquals(
-        pazr._root_?._toHTML_(lexr),
+        pazr.root?._toHTML_(lexr),
         ["<blockquote>", "<p>p", "n</p>", "</blockquote>"].join("\n"),
       );
-      assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+      assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
       assertEquals(lexr._relexd_, false);
       assertEquals(pazr.reusdSn_ss_$._repr_(), [
         "Paragraph,2 [ text[0-2,0-3), text[1-2,1-3) ]",
       ]);
-      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
+      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
       assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
       assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
         "block_quote_marker[0-0,0-1)",
@@ -1055,15 +1055,15 @@ describe("Compiling BlockQuote", () => {
       ]);
       assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
       assertEquals(
-        pazr._root_?._toHTML_(lexr),
+        pazr.root?._toHTML_(lexr),
         ["<blockquote>", "<p>p", "n</p>", "</blockquote>"].join("\n"),
       );
-      assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+      assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
       assertEquals(lexr._relexd_, false);
       assertEquals(pazr.reusdSn_ss_$._repr_(), [
         "Paragraph,2 [ text[1-2,1-3), text[2-2,2-3) ]",
       ]);
-      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
+      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
       assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
       assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
         "block_quote_marker[1-0,1-1)",
@@ -1102,10 +1102,10 @@ describe("Compiling BlockQuote", () => {
       //   assertEquals(tkId_a_1[1], tkId_a[1]);
       //   assertEquals(tkId_a_1[3], tkId_a[3]);
       //   assertEquals(
-      //     pazr._root_?._toHTML_(lexr),
+      //     pazr.root?._toHTML_(lexr),
       //     ["<blockquote>", "<p>p</p>", "<p>n</p>", "</blockquote>"].join("\n"),
       //   );
-      //   assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+      //   assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
       //   assertEquals(lexr._relexd_, true);
       //   assertEquals(pazr.reusdSn_ss_$._repr_(), []);
       //   assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -1145,15 +1145,15 @@ describe("Compiling BlockQuote", () => {
       //   assertEquals(tkId_a_1[1], tkId_a[1]);
       //   assertEquals(tkId_a_1[3], tkId_a[3]);
       //   assertEquals(
-      //     pazr._root_?._toHTML_(lexr),
+      //     pazr.root?._toHTML_(lexr),
       //     ["<blockquote>", "<p>p", "n</p>", "</blockquote>"].join("\n"),
       //   );
-      //   assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+      //   assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
       //   assertEquals(lexr._relexd_, false);
       //   assertEquals(pazr.reusdSn_ss_$._repr_(), [
       //     "Paragraph,2 [ text[0-2,0-3), text[2-2,2-3) ]",
       //   ]);
-      //   assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
+      //   assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
       //   assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
       //   assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       //     "block_quote_marker[0-0,0-1)",
@@ -1184,15 +1184,15 @@ describe("Compiling BlockQuote", () => {
       //   ]);
       //   assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
       //   assertEquals(
-      //     pazr._root_?._toHTML_(lexr),
+      //     pazr.root?._toHTML_(lexr),
       //     ["<blockquote>", "<p>p", "n</p>", "</blockquote>"].join("\n"),
       //   );
-      //   assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+      //   assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
       //   assertEquals(lexr._relexd_, true);
       //   assertEquals(pazr.reusdSn_ss_$._repr_(), [
       //     "Paragraph,2 [ text[0-2,0-3), text[1-2,1-3) ]",
       //   ]);
-      //   assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
+      //   assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
       //   assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
       //   assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       //     "block_quote_marker[0-0,0-1)2",
@@ -1227,10 +1227,10 @@ describe("Compiling BlockQuote", () => {
       //   ]);
       //   assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
       //   assertEquals(
-      //     pazr._root_?._toHTML_(lexr),
+      //     pazr.root?._toHTML_(lexr),
       //     ["<blockquote>", "<p>p", "n</p>", "</blockquote>"].join("\n"),
       //   );
-      //   assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+      //   assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
       //   assertEquals(lexr._relexd_, false);
       //   assertEquals(pazr.reusdSn_ss_$._repr_(), [
       //     "Paragraph,2 [ text[0-2,0-3), text[1-2,1-3) ]"
@@ -1276,12 +1276,12 @@ describe("Compiling IndentedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       /* deno-fmt-ignore */ [
         "<p>p</p>", "<pre><code>abc", "1234", "xyz", "</code></pre>", "<p>n</p>"
       ].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -1318,12 +1318,12 @@ describe("Compiling IndentedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       /* deno-fmt-ignore */ [
         "<p>p</p>", "<pre><code>ac", "1234", "xyz", "</code></pre>", "<p>n</p>"
       ].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), [
@@ -1364,19 +1364,19 @@ describe("Compiling IndentedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       /* deno-fmt-ignore */ [
         "<p>p</p>", "<pre><code>abc", "123", "xyz4", "</code></pre>", "<p>n</p>"
       ].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
       "IndentedCodeBlock,1 [ chunk[2-4,2-7), chunk[4-4,4-7) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "chunk[2-4,2-7)",
@@ -1412,12 +1412,12 @@ describe("Compiling IndentedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       /* deno-fmt-ignore */ [
         "<p>p</p>", "<pre><code>abc", "123", "xyz", "</code></pre>", "<p>n</p>"
       ].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -1452,19 +1452,19 @@ describe("Compiling IndentedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       /* deno-fmt-ignore */ [
         "<p>p</p>", "<pre><code>4abc", "123", "xyz", "</code></pre>", "<p>n</p>"
       ].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
       "Paragraph,1,iS [ text[5-0,5-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "chunk[3-4,3-7)",
@@ -1498,12 +1498,12 @@ describe("Compiling IndentedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       /* deno-fmt-ignore */ [
         "<p>p</p>", "<pre><code>abc", "123", "xyz", "</code></pre>", "<p>n</p>"
       ].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), [
@@ -1544,10 +1544,10 @@ describe("Compiling FencedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<pre><code>", "</code></pre>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -1582,12 +1582,12 @@ describe("Compiling FencedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       /* deno-fmt-ignore */ [
         "<p>p</p>", "<pre><code>", "abc", "</code></pre>", "<p>n</p>"
       ].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -1623,12 +1623,12 @@ describe("Compiling FencedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       /* deno-fmt-ignore */ [
         "<p>p</p>", '<pre><code class="language-xyz">', "abc", "</code></pre>", "<p>n</p>"
       ].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -1666,17 +1666,17 @@ describe("Compiling FencedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<pre><code>```", "n", "</code></pre>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1) ]",
       "Paragraph,1 [ text[3-0,3-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), [
@@ -1711,15 +1711,15 @@ describe("Compiling FencedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<pre><code>```", "n", "</code></pre>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "code_fence[1-0,1-4)",
@@ -1760,15 +1760,15 @@ describe("Compiling FencedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<pre><code></code></pre>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, true);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1)2 ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "code_fence[2-0,2-4)",
@@ -1802,17 +1802,17 @@ describe("Compiling FencedCodeBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<pre><code></code></pre>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
       "FencedCodeBlock,1 [ code_fence[2-0,2-4), code_fence[3-0,3-4) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "code_fence[2-0,2-4)",
@@ -1846,17 +1846,17 @@ describe("Compiling FencedCodeBlock", () => {
       [],
     ]);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<pre><code></code></pre>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
       "FencedCodeBlock,1 [ code_fence[2-0,2-4), code_fence[3-0,3-5) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "code_fence[2-0,2-4)",
@@ -1906,13 +1906,13 @@ describe("Compiling ListItem", () => {
       tkId_a_1 = lexr._tkId_a_;
       assertEquals(tkId_a_1[1], tkId_a[1]);
       assertEquals(
-        pazr._root_?._toHTML_(lexr),
+        pazr.root?._toHTML_(lexr),
         /* deno-fmt-ignore */ [
           "<ul>", "<li>", "<p>p</p>", "<p>abc", "1234", "xyz</p>", "<p>n</p>",
           "</li>", "</ul>",
         ].join("\n"),
       );
-      list_ = pazr._root_?._c_(0) as List;
+      list_ = pazr.root?._c_(0) as List;
       assertStrictEquals(pazr.drtSn_$, list_._c_(0));
       assertEquals(lexr._relexd_, false);
       assertEquals(pazr.reusdSn_ss_$._repr_(), [
@@ -1965,13 +1965,13 @@ describe("Compiling ListItem", () => {
     tkId_a_1 = lexr._tkId_a_;
     assertEquals(tkId_a_1[3], tkId_a[3]);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       /* deno-fmt-ignore */ [
         "<ul>", "<li>p</li>", "<li>abc", "1234", "xyz</li>", "<li>n</li>",
         "</ul>",
       ].join("\n"),
     );
-    list_ = pazr._root_?._c_(0) as List;
+    list_ = pazr.root?._c_(0) as List;
     assertStrictEquals(pazr.drtSn_$, list_._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
@@ -2021,13 +2021,13 @@ describe("Compiling ListItem", () => {
     assertEquals(tkId_a_1[3], tkId_a[3]);
     assertEquals(tkId_a_1[7], tkId_a[7]);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       /* deno-fmt-ignore */ [
         "<ul>", "<li>p</li>", "<li>abc", "123", "xyz4</li>", "<li>n</li>",
         "</ul>",
       ].join("\n"),
     );
-    list_ = pazr._root_?._c_(0) as List;
+    list_ = pazr.root?._c_(0) as List;
     assertStrictEquals(pazr.drtSn_$, list_);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
@@ -2081,13 +2081,13 @@ describe("Compiling ListItem", () => {
     assertEquals(tkId_a_1[3], tkId_a[3]);
     assertEquals(tkId_a_1[7], tkId_a[7]);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       /* deno-fmt-ignore */ [
         "<ul>", "<li>p</li>", "<li>abc", "123", "xyz</li>", "<li>n</li>",
         "</ul>",
       ].join("\n"),
     );
-    list_ = pazr._root_?._c_(0) as List;
+    list_ = pazr.root?._c_(0) as List;
     assertStrictEquals(pazr.drtSn_$, list_._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
@@ -2131,13 +2131,13 @@ describe("Compiling ListItem", () => {
     assertEquals(tkId_a_1[3], tkId_a[3]);
     assertEquals(tkId_a_1[7], tkId_a[7]);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       /* deno-fmt-ignore */ [
         "<ul>", "<li>p</li>", "<li>abc", "123", "xyz</li>", "<li>n</li>",
         "</ul>",
       ].join("\n"),
     );
-    list_ = pazr._root_?._c_(0) as List;
+    list_ = pazr.root?._c_(0) as List;
     assertStrictEquals(pazr.drtSn_$, list_);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
@@ -2186,17 +2186,17 @@ describe("Compiling ThematicBreak", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<hr />", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1) ]",
       "ThematicBreak,1 [ thematic_break[1-2,1-5) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "thematic_break[1-2,1-5)",
@@ -2226,17 +2226,17 @@ describe("Compiling ThematicBreak", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<hr />", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1) ]",
       "ThematicBreak,1 [ thematic_break[1-2,1-5) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -2266,17 +2266,17 @@ describe("Compiling ThematicBreak", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<hr />", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1) ]",
       "Paragraph,1,iS [ text[2-0,2-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "thematic_break[1-2,1-7)",
@@ -2305,17 +2305,17 @@ describe("Compiling ThematicBreak", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p", "*** *", "n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1), text[2-0,2-1) ]",
       "Paragraph,1,iS [ text[2-0,2-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -2349,17 +2349,17 @@ describe("Compiling ThematicBreak", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<hr />", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1) ]",
       "ThematicBreak,1 [ thematic_break[1-2,1-5) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "thematic_break[1-2,1-5)",
@@ -2401,10 +2401,10 @@ describe("Compiling SetextHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h2>abc", "1234", "xyz</h2>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -2444,10 +2444,10 @@ describe("Compiling SetextHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h2>abc", "1234", "xyz</h2>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -2494,10 +2494,10 @@ describe("Compiling SetextHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h2>abc", "1234</h2>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -2536,17 +2536,17 @@ describe("Compiling SetextHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h2>abc</h2>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
       "SetextHeading,1 [ text[2-0,2-3), setext_heading[3-0,3-3) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -2579,17 +2579,17 @@ describe("Compiling SetextHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h2>4abc</h2>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
       "Paragraph,1 [ text[4-0,4-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "setext_heading[3-0,3-4)",
@@ -2628,17 +2628,17 @@ describe("Compiling SetextHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h2>abc</h2>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1) ]",
       "Paragraph,1 [ text[4-0,4-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "setext_heading[3-0,3-3)",
@@ -2674,17 +2674,17 @@ describe("Compiling SetextHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<p>abc</p>", "<hr />", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, true);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1)2 ]",
       "Paragraph,1,iS [ text[5-0,5-1)2 ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(3));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(3));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), [
@@ -2717,19 +2717,19 @@ describe("Compiling SetextHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h2>abc</h2>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
       "Paragraph,1 [ text[6-0,6-1) ]",
       "Paragraph,1 [ text[3-0,3-3) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(2), pazr._root_?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(2), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), [
@@ -2764,17 +2764,17 @@ describe("Compiling SetextHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h2>abc</h2>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
       "SetextHeading,1 [ text[3-0,3-3), setext_heading[4-0,4-3) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "setext_heading[4-0,4-3)",
@@ -2809,10 +2809,10 @@ describe("Compiling ATXHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h1>abc4</h1>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -2843,10 +2843,10 @@ describe("Compiling ATXHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h1>abc4</h1>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -2877,10 +2877,10 @@ describe("Compiling ATXHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h1>5abc4</h1>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -2916,17 +2916,17 @@ describe("Compiling ATXHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h1>abc</h1>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1) ]",
       "ATXHeading,1 [ atx_heading[1-0,1-1), atx_heading[1-6,1-7) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "atx_heading[1-0,1-1)",
@@ -2959,17 +2959,17 @@ describe("Compiling ATXHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p", "# abc ##", "n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1), text[2-0,2-1) ]",
       "Paragraph,1 [ text[2-0,2-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -3000,15 +3000,15 @@ describe("Compiling ATXHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h1>abc</h1>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, true);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "ATXHeading,1 [ atx_heading[1-1,1-2) ]",
     ]);
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(1));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "atx_heading[1-1,1-2)",
@@ -3045,17 +3045,17 @@ describe("Compiling ATXHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h1>abc</h1>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1) ]",
       "Paragraph,1 [ text[2-0,2-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "atx_heading[1-0,1-1)",
@@ -3125,17 +3125,17 @@ describe("Compiling ATXHeading", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<h1>abc</h1>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
       "ATXHeading,1,iS [ atx_heading[2-0,2-1), atx_heading[2-6,2-7) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -3171,10 +3171,10 @@ describe("Compiling HTMLBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<pre>", "", "</pre>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -3207,10 +3207,10 @@ describe("Compiling HTMLBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<pre>xyz", "", "</pre>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(1));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(1));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -3248,17 +3248,17 @@ describe("Compiling HTMLBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<pre>", "</pre>-->", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
       "HTMLBlock,1 [ chunk[1-0,1-5), chunk[2-0,2-6) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertNotStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "chunk[1-0,1-5)",
@@ -3291,17 +3291,17 @@ describe("Compiling HTMLBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<!--<pre>", "</pre>-->", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1) ]",
       "Paragraph,1,iS [ text[3-0,3-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "chunk[2-0,2-9)",
@@ -3339,17 +3339,17 @@ describe("Compiling HTMLBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<pre>", "</pre>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1 [ text[0-0,0-1) ]",
       "Paragraph,1,iS [ text[3-0,3-1) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "chunk[1-0,1-5)",
@@ -3383,10 +3383,10 @@ describe("Compiling HTMLBlock", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>p</p>", "<pre>", "</pre>", "<p>n</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_);
+    assertStrictEquals(pazr.drtSn_$, pazr.root);
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Paragraph,1,iS [ text[0-0,0-1) ]",
@@ -3432,18 +3432,18 @@ describe("Compiling Linkdef", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p><a href="/uri(xyz)">foo</a> <a href="abc">bar</a></p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Linkdef,2 [ bracket_open[0-0,0-1)2, chunk[0-6,0-9)2 ]",
       "Link,2 [ bracket_open[2-0,2-1)2, bracket_cloz[2-4,2-5)2 ]",
       "Link,2 [ bracket_open[2-6,2-7)2, bracket_cloz[2-10,2-11)2 ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(0)?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(0)?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -3483,15 +3483,15 @@ describe("Compiling Linkdef", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p><a href="">foo</a></p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Link,2 [ bracket_open[1-0,1-1)2, bracket_cloz[1-4,1-5)2 ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -3520,15 +3520,15 @@ describe("Compiling Linkdef", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p><a href="/uri" title="xyz">foo</a></p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Link,2 [ bracket_open[2-0,2-1)2, bracket_cloz[2-4,2-5)2 ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -3566,17 +3566,17 @@ describe("Compiling Linkdef", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p><a href="/uri" title="xyz">foo</a></p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Linkdef,2 [ bracket_open[0-0,0-1), chunk[0-6,0-9) ]",
       "Linkdef,2 [ bracket_open[1-0,1-1), text[1-12,1-17) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(0)?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(0)?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -3605,19 +3605,19 @@ describe("Compiling Linkdef", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p><a href="/uri" title="xyz">foo</a></p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Linkdef,2 [ bracket_open[0-0,0-1), chunk[0-6,0-9) ]",
       "Link,2 [ bracket_open[2-0,2-1), bracket_cloz[2-4,2-5) ]",
       "SoftBr,2 [ text[1-17,1-18) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(0)?._c_(3));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(2), pazr._root_?._c_(0)?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(0)?._c_(3));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(2), pazr.root?._c_(0)?._c_(2));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -3647,19 +3647,19 @@ describe("Compiling Linkdef", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>[foo] : /uri (xyz)", '<a href="">foo</a></p>'].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Linkdef,2 [ bracket_open[0-0,0-1)2, chunk[0-6,0-9)2 ]",
       "Link,2 [ bracket_open[2-0,2-1)2, bracket_cloz[2-4,2-5)2 ]",
       "SoftBr,2 [ text[1-18,1-19)2 ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(0)?._c_(2));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(2), pazr._root_?._c_(0)?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(0)?._c_(2));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(2), pazr.root?._c_(0)?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -3693,17 +3693,17 @@ describe("Compiling Linkdef", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p><a href="/uri" title="xyz">foo</a></p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Linkdef,2 [ bracket_open[0-0,0-1), chunk[0-6,0-9) ]",
       "Link,2 [ bracket_open[2-0,2-1), bracket_cloz[2-4,2-5) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
-    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr._root_?._c_(0)?._c_(3));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(1), pazr.root?._c_(0)?._c_(3));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "bracket_cloz[1-5,1-6)",
@@ -3737,10 +3737,10 @@ describe("Compiling Link", () => {
       [],
     ]);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p>abc<a href="/uri(xyz)">foo</a></p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -3771,10 +3771,10 @@ describe("Compiling Link", () => {
       [],
     ]);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p>abc<a href="/uri" title="xyz">foo</a></p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -3809,15 +3809,15 @@ describe("Compiling Link", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p>abc<a href="/uri" title="xyz">foo</a></p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Linkdef,2 [ bracket_open[0-0,0-1)2, text[0-12,0-17)2 ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -3850,15 +3850,15 @@ describe("Compiling Link", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       "<p>abc[foo][ fo o]</p>",
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Linkdef,2 [ bracket_open[0-0,0-1)2, text[0-12,0-17)2 ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -3889,15 +3889,15 @@ describe("Compiling Link", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p>abc<a href="/uri" title="xyz">foo</a></p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Linkdef,2 [ bracket_open[0-0,0-1), text[0-12,0-17) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -3932,15 +3932,15 @@ describe("Compiling Link", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ['<p>abc<a href="/uri" title="xyz">foo</a>', "123</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Link,2 [ bracket_open[0-3,0-4), paren_cloz[0-19,0-20) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -3967,10 +3967,10 @@ describe("Compiling Link", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ['<p>abc <a href="/uri" title="xyz">foo</a>', "123</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -3999,15 +3999,15 @@ describe("Compiling Link", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ["<p>abc [foo] (/uri (xyz))", "123</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "SoftBr,2 [ text[0-21,0-22)2 ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -4040,15 +4040,15 @@ describe("Compiling Link", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       ['<p>abc <a href="/uri" title="xyz">foo</a>', "123</p>"].join("\n"),
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "SoftBr,2 [ text[0-22,0-23) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(1));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(1));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
       "bracket_cloz[0-8,0-9)",
@@ -4070,7 +4070,7 @@ describe("Compiling Link", () => {
 describe("Compiling Autolink", () => {
   // it("[TEMP]", () => {
   //   init_("<a@b@c>");
-  //   console.log(pazr._root_?._toHTML_(lexr));
+  //   console.log(pazr.root?._toHTML_(lexr));
   // });
 
   it("Edit in one Autolink", () => {
@@ -4096,10 +4096,10 @@ describe("Compiling Autolink", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p>[abc<a href="http://uri">http://uri</a>xyz</p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -4128,10 +4128,10 @@ describe("Compiling Autolink", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p>[abc<a href="http://uri%5D">http://uri%5D</a>xyz</p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -4162,10 +4162,10 @@ describe("Compiling Autolink", () => {
     [abc<http://uri>xyz
     */
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p>[abc<a href="http://uri">http://uri</a>xyz</p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -4198,15 +4198,15 @@ describe("Compiling Autolink", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p>[abc<a href="http://uri">http://uri</a> xyz</p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "Autolink,2 [ link_dest_head[0-4,0-5), link_dest_tail[0-15,0-16) ]",
     ]);
-    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr._root_?._c_(0)?._c_(0));
+    assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
     assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), []);
     assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
@@ -4233,10 +4233,10 @@ describe("Compiling Autolink", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p>[abc <a href="http://uri">http://uri</a> xyz</p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -4267,8 +4267,8 @@ describe("Compiling Autolink", () => {
       [],
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
-    assertEquals(pazr._root_?._toHTML_(lexr), "");
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertEquals(pazr.root?._toHTML_(lexr), "");
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -4301,10 +4301,10 @@ describe("Compiling Autolink", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p>[abc <a href="http://uri">http://uri</a> xyz</p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -4340,10 +4340,10 @@ describe("Compiling CodeInline", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       "<p>[not a <code>link](/foo</code>)</p>",
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -4372,10 +4372,10 @@ describe("Compiling CodeInline", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       "<p>[not a <code>link(/foo</code>)</p>",
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -4410,10 +4410,10 @@ describe("Compiling CodeInline", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       "<p>[not a <code>link](/foo</code> )</p>",
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), [
       "CodeInline,2 [ backtick_string[0-7,0-8), backtick_string[0-18,0-19) ]",
@@ -4444,10 +4444,10 @@ describe("Compiling CodeInline", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       "<p>[not a<code>link](/foo</code> )</p>",
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -4477,10 +4477,10 @@ describe("Compiling CodeInline", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p><a href="/foo">not a`link</a></p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -4514,10 +4514,10 @@ describe("Compiling CodeInline", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       "<p>[not a<code>link](/foo</code> )</p>",
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
@@ -4553,10 +4553,10 @@ describe("Compiling CodeInline", () => {
     ]);
     assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
     assertEquals(
-      pazr._root_?._toHTML_(lexr),
+      pazr.root?._toHTML_(lexr),
       '<p><a href="/foo">not a`link</a></p>',
     );
-    assertStrictEquals(pazr.drtSn_$, pazr._root_?._c_(0));
+    assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
     assertEquals(lexr._relexd_, false);
     assertEquals(pazr.reusdSn_ss_$._repr_(), []);
     assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);

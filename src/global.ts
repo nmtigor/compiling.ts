@@ -6,7 +6,7 @@
  ******************************************************************************/
 
 import type { uint } from "@fe-lib/alias.ts";
-import { Hover, Pointer } from "@fe-lib/alias.ts";
+import { Hover, LOG_cssc, Pointer } from "@fe-lib/alias.ts";
 import type { HTMLVCo } from "@fe-lib/cv.ts";
 import { assert, out } from "@fe-lib/util.ts";
 import { CYPRESS, DEBUG } from "./preNs.ts";
@@ -32,7 +32,7 @@ export const global = new class {
   // vco?: MainWindlBase;
   // // holdindicatr?: [HoldIndicatr, HoldIndicatr, HoldIndicatr];
 
-  mw_pr = Promise.withResolvers<HTMLVCo>();
+  readonly mw_pr = Promise.withResolvers<HTMLVCo>();
   /**
    * This is actually of type `MainWindlBase | undefined`. Using `HTMLVCo` here
    * is to prevent from importing `MainWindlBase`, which will further  import
@@ -110,9 +110,13 @@ export const global = new class {
   /** Local File System */
   hasLFS = false;
 
-  opfs_pr = Promise.withResolvers<FileSystemDirectoryHandle>();
-  /** OPFS root directory handle */
-  opfs: FileSystemDirectoryHandle | undefined;
+  readonly opfs_pr = Promise.withResolvers<FileSystemDirectoryHandle>();
+  //jjjj TOCLEANUP
+  // /** OPFS root directory handle */
+  // opfs: FileSystemDirectoryHandle | undefined;
+  get opfs() {
+    return this.opfs_pr.promise;
+  }
 
   locl = {
     bk: /*#static*/ DEBUG
@@ -137,5 +141,6 @@ export const global = new class {
 }();
 
 global.mw_pr.promise.then((mw) => global.mw = mw);
-global.opfs_pr.promise.then((opfs) => global.opfs = opfs);
+//jjjj TOCLEANUP
+// global.opfs_pr.promise.then((opfs) => global.opfs = opfs);
 /*80--------------------------------------------------------------------------*/

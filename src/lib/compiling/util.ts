@@ -149,7 +149,7 @@ export abstract class LexdInfo {
     return "";
   }
 }
-/*80--------------------------------------------------------------------------*/
+/*64----------------------------------------------------------*/
 
 export const sntFrstTk = <T extends Tok>(
   snt_x: Stnode<T> | Token<T>,
@@ -162,7 +162,7 @@ export const sntLastTk = <T extends Tok>(
 //jjjj TOCLEANUP
 // export const sntKnown = <T extends Tok>(snt_x: Stnode<T> | Token<T>): boolean =>
 //   snt_x instanceof Stnode ? snt_x.known : snt_x.value !== BaseTok.unknown;
-/*80--------------------------------------------------------------------------*/
+/*64----------------------------------------------------------*/
 
 export type _OldInfo_ = {
   sort: Locval;
@@ -243,10 +243,7 @@ export const enum ErrMsg {
   set_no_open_paren = "In Set, no opening parentheses.",
 
   /* BinaryOp */
-  set_subtract_no_rhs = "In Subtract, no rhs.",
-  set_intersect_no_rhs = "In Intersect, no rhs.",
-  set_union_no_rhs = "In Union, no rhs.",
-  set_binaryerr_no_rhs = "In BinaryErr, no rhs.",
+  set_binaryop_no_rhs = "In BinaryOp, no rhs.",
   set_inval_binary_op = "In BinaryOp, binary op is invalid.",
 
   /* Rel */

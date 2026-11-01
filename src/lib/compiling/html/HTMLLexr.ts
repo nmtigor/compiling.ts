@@ -19,6 +19,7 @@ import {
   isSurTral,
 } from "../../util/string.ts";
 import { ScanR } from "../alias.ts";
+import type { Bart } from "../Bart.ts";
 import type { Bufr } from "../Bufr.ts";
 import { Lexr } from "../Lexr.ts";
 import type { Loc } from "../Loc.ts";
@@ -121,7 +122,7 @@ export class HTMLLexr extends Lexr<HTMLTok> {
   readonly reusdTk_ss_$ = new SortedTk_id();
 
   #pazr!: HTMLPazr;
-  get pazr_$() {
+  get pazr() {
     return this.#pazr;
   }
   /*49|||||||||||||||||||||||||||||||||||||||||||*/
@@ -160,8 +161,8 @@ export class HTMLLexr extends Lexr<HTMLTok> {
     this.#pazr.destructor();
   }
 
-  override reset_Lexr(): this {
-    super.reset_Lexr();
+  override reset_Lexr(bufr_x?: Bufr | Bart): this {
+    super.reset_Lexr(bufr_x);
     //jjjj TOCLEANUP
     // this.#frstDocTk = undefined;
     //jjjj TOCLEANUP
@@ -199,8 +200,8 @@ export class HTMLLexr extends Lexr<HTMLTok> {
   }
 
   @out((self: HTMLLexr) => {
-    assert(self.curLexTk$ === self.pazr_$.curPazTk_$);
-    assert(self.stopLexTk$ === self.pazr_$.stopPazTk_$);
+    assert(self.curLexTk$ === self.pazr.curPazTk_$);
+    assert(self.stopLexTk$ === self.pazr.stopPazTk_$);
   })
   protected override preLex$(): void {
     this.#gathrUnrelSntIn(this.#pazr.drtSn);

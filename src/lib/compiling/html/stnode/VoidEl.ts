@@ -29,7 +29,11 @@ export abstract class VoidEl extends Elment {
    * @const @param tagname_x
    * @const @param opntagTk_x
    */
-  constructor(insmod_x: Insmod, tagname_x: string, opntagTk_x: HTMLTk) {
+  protected constructor(
+    insmod_x: Insmod,
+    tagname_x: string,
+    opntagTk_x: HTMLTk,
+  ) {
     super(insmod_x, tagname_x, opntagTk_x);
     //jjjj TOCLEANUP
     // opntagTk_x.htmlSn_$ = this;

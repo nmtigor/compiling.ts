@@ -24,23 +24,24 @@ import { _toHTML_ } from "./util.ts";
 
 /** @final */
 export class Doment extends HTMLSn {
-  readonly ctnr_$;
+  /** @private */
+  readonly _ctnr;
 
   override get children(): (Elment | Proins)[] {
-    return this.ctnr_$.children;
+    return this._ctnr.children;
   }
 
   declare protected frstTk$: HTMLTk | undefined;
   override get frstToken_1() {
-    return this.frstTk$ ??= this.ctnr_$.frstToken_1;
+    return this.frstTk$ ??= this._ctnr.frstToken_1;
   }
   declare protected lastTk$: HTMLTk | undefined;
   override get lastToken_1() {
-    return this.lastTk$ ??= this.ctnr_$.lastToken_1;
+    return this.lastTk$ ??= this._ctnr.lastToken_1;
   }
 
   protected override get canEnsureBdries$(): boolean {
-    return !!this.ctnr_$.snt_a.length;
+    return !!this._ctnr.snt_a.length;
   }
   /*49|||||||||||||||||||||||||||||||||||||||||||*/
 
@@ -70,7 +71,7 @@ export class Doment extends HTMLSn {
 
   constructor() {
     super(Insmod.initial);
-    this.ctnr_$ = new HTMLCtnrImpl(this);
+    this._ctnr = new HTMLCtnrImpl(this);
   }
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 
@@ -81,7 +82,7 @@ export class Doment extends HTMLSn {
     unrelTk_ss_x: SortedTk_id,
     unrelSn_ss_x: SortedSn_id,
   ): uint {
-    return this.ctnr_$
+    return this._ctnr
       .gathrUnrelSub(drtStrtLoc_x, drtStopLoc_x, unrelTk_ss_x, unrelSn_ss_x);
   }
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
@@ -94,7 +95,7 @@ export class Doment extends HTMLSn {
 export interface Doment extends HTMLSn, HTMLCtnr {}
 composite({
   tgtClass: Doment,
-  tgtField: "ctnr_$",
+  tgtField: "_ctnr",
   srcClass: HTMLCtnrImpl,
   ignrdKey: ["children", "frstToken_1", "lastToken_1", ...HTMLCtnrIgnrdKeys],
 });

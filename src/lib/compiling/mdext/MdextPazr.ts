@@ -15,16 +15,16 @@ import { ListItem } from "./stnode/ListItem.ts";
 
 /** @final */
 export class MdextPazr extends Pazr<MdextTok> {
-  protected override root$: Document | undefined = undefined;
-  get _root_() {
-    return this.root$;
+  declare protected root$: Document | undefined;
+  override get root() {
+    return this.root$ as Document | undefined;
   }
-  override get root(): Document {
+  get root_1(): Document {
     return this.root$ ??= new Document();
   }
 
   override get drtSn(): Block {
-    this.drtSn_$ ??= this.root;
+    this.drtSn_$ ??= this.root_1;
     return this.drtSn_$ as Block;
   }
 

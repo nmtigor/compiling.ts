@@ -21,7 +21,7 @@ import { _sortErrs_ } from "./util.ts";
 
 const bufr = new Bufr();
 const lexr = HTMLLexr.create(bufr);
-const pazr = lexr.pazr_$;
+const pazr = lexr.pazr;
 Object.assign(test_o, { bufr, lexr, pazr } as Partial<TestO>);
 
 /**
@@ -31,7 +31,7 @@ Object.assign(test_o, { bufr, lexr, pazr } as Partial<TestO>);
  */
 const init_ = (text_x?: string | string[]) => {
   lexr.reset_Lexr();
-  bufr.repl_actr.init(lexr);
+  bufr.getReplActr("html").init(lexr);
 
   if (text_x !== undefined) repl(rv(0, 0), text_x);
 };
@@ -83,7 +83,7 @@ describe("Tree-construction", () => {
       init_(t_x.data.join("\n"));
       assertEquals(reprSnErrs_(pazr._err_), t_x.sn_errors);
       assertEquals(reprTkErrs_(lexr._err_), t_x.tk_errors ?? []);
-      assertEquals(pazr._root_?._toHTML_(), t_x.document);
+      assertEquals(pazr.root?._toHTML_(), t_x.document);
     });
   };
 

@@ -126,6 +126,11 @@ export const Pocusd_z = 2;
 export const ActivePRViewr_z = 1;
 /*80--------------------------------------------------------------------------*/
 
+export type PRItmFmt = "ref" | "txt" | "set" | "html" /* | "mdext" */;
+/* alias_v */
+// export const vPRItmFmt
+/*80--------------------------------------------------------------------------*/
+
 /* deno-fmt-ignore */
 /** Ref. https://w3c.github.io/uievents-key/ */
 export enum Key {
@@ -146,7 +151,6 @@ export enum Key {
 }
 /* alias_v */
 // export const vKey = v.enum(Key);
-/* ~ */
 
 export type Keybinding =
   | `${Key | UChr}`

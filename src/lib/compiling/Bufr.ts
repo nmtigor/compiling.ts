@@ -3,7 +3,8 @@
  * @license MIT
  ******************************************************************************/
 
-import type { EdtrBaseScrolr } from "@fe-edt/EdtrBase.ts";
+import { EdtrBaseScrolr } from "@fe-edt/EdtrBase.ts";
+import type { PRItmFmt } from "@fe-src/alias.ts";
 import { _TREE, DEBUG, INOUT } from "../../preNs.ts";
 import { Boor, LastCb_i, Moo } from "../Moo.ts";
 import type { BufrDir, lnum_t, uint, unum } from "../alias.ts";
@@ -26,6 +27,13 @@ import { BufrDoState, BufrReplState } from "./alias.ts";
 import type { LineData } from "./util.ts";
 import { lineBSizeO } from "./util.ts";
 /*80--------------------------------------------------------------------------*/
+
+type RefreshP_ = {
+  txt?: string | string[] | undefined;
+  doq?: boolean;
+  actr?: ReplActr | "none";
+  eslr?: EdtrBaseScrolr | "none";
+};
 
 /**
  * A nnon-generic base s.t. many related uses can be non-generic.
@@ -55,7 +63,7 @@ export class Bufr {
     //   (edtr_y as EdtrBaseScrolr).mainCaret.ranval
     // );
     // console.log(rv_a);
-    this.refresh_Bufr();
+    this.refresh_Bufr(); //kkkk use `{ actr: "none" }`?
     /* Notice, `invalidate_bcr()` should be called firstly for all `eslr_ss`,
     because setting `mc_.caretrvm![1]` in one `edslr` will impact other `edslr`s
     immediately. */
@@ -311,10 +319,29 @@ export class Bufr {
   }
   /* ~ */
 
+  /* #replActr_m */
+  //jjjj TOCLEANUP
+  // readonly repl_actr = new ReplActr(this);
+  readonly #replActr_m = new Map<PRItmFmt, ReplActr>();
+
+  /** @const @param fmt_x */
+  getReplActr(fmt_x: PRItmFmt): ReplActr {
+    return this.#replActr_m.upsertcb(fmt_x, () => new ReplActr(this));
+  }
+  /* ~ */
+
   /* repl_mo */
   readonly repl_mo = new Moo({ val: BufrReplState.idle });
 
-  readonly #moRepl = (n_x: BufrReplState): void => this.repl_actr.to(n_x);
+  readonly #moRepl = (n_x: BufrReplState): void => {
+    if (this.#refreshActr === "none") return;
+
+    if (this.#refreshActr) {
+      this.#refreshActr.to(n_x);
+    } else {
+      for (const actr of this.#replActr_m.values()) actr.to(n_x);
+    }
+  };
 
   //jjjj TOCLEANUP
   // #onReplStateChange:
@@ -334,8 +361,6 @@ export class Bufr {
   //   this.#onReplStateChange = _x;
   // }
   /* ~ */
-
-  readonly repl_actr = new ReplActr(this);
   /*49|||||||||||||||||||||||||||||||||||||||||||*/
 
   /* bufrLastCont_ts */
@@ -390,16 +415,18 @@ export class Bufr {
     if (n_x) this.#curEdtrId = i_x!.id;
     else if (this.#curEdtrId === i_x!.id) this.#curEdtrId = 0 as Id_t;
   };
-  addEslr(_x: EdtrBaseScrolr) {
-    this.eslr_ss.add(_x);
-    _x.edtrActiv_mo.registHandler(this.#moEdtrActiv);
+  /** @headconst @param eslr_x */
+  addEslr(eslr_x: EdtrBaseScrolr) {
+    this.eslr_ss.add(eslr_x);
+    eslr_x.edtrActiv_mo.registHandler(this.#moEdtrActiv);
   }
-  rmvEslr(_x: EdtrBaseScrolr) {
-    this.eslr_ss.rmv(_x);
-    _x.eslrActiv = false; //!
-    _x.edtrActiv_mo.removeHandler(this.#moEdtrActiv);
+  /** @headconst @param eslr_x */
+  rmvEslr(eslr_x: EdtrBaseScrolr) {
+    this.eslr_ss.rmv(eslr_x);
+    eslr_x.eslrActiv = false; //!
+    eslr_x.edtrActiv_mo.removeHandler(this.#moEdtrActiv);
 
-    _x.reset_EdtrBaseScrolr(); //!
+    eslr_x.reset_EdtrBaseScrolr(); //!
   }
 
   #curEdtrId = 0 as Id_t;
@@ -407,6 +434,15 @@ export class Bufr {
     return this.#curEdtrId;
   }
   /* ~ */
+
+  #refreshActr: ReplActr | "none" | undefined;
+  // get refreshActr() {
+  //   return this.#refreshActr;
+  // }
+  #refreshEslr: EdtrBaseScrolr | "none" | undefined;
+  get refreshEslr() {
+    return this.#refreshEslr;
+  }
   /*49|||||||||||||||||||||||||||||||||||||||||||*/
 
   #filehandle;
@@ -484,11 +520,13 @@ export class Bufr {
     this.canUndo_mo.reset_Moo();
     this.canRedo_mo.reset_Moo();
 
-    this.repl_mo.reset_Moo()
-      .registHandler(this.#moRepl);
     //jjjj TOCLEANUP
     // this.#onReplStateChange = undefined;
-    this.repl_actr.fina();
+    //jjjj TOCLEANUP
+    // this.repl_actr.fina();
+    for (const actr of this.#replActr_m.values()) actr.fina();
+    this.#replActr_m.clear();
+    this.repl_mo.reset_Moo().registHandler(this.#moRepl);
 
     this.#updateBufrLastContTs();
 
@@ -737,10 +775,43 @@ export class Bufr {
 
   /**
    * To trigger `repl_mo`s callbacks
-   * @const @param text_x If `string[]`, it is responsible for line break。
-   * @const @param doq_x
+   * @const @param txt If `string[]`, it is responsible for line break。
+   * @const @param doq
    */
-  refresh_Bufr(text_x?: string | string[], doq_x?: "doq"): void {
+  refresh_Bufr({ txt, doq, actr, eslr }: RefreshP_ = {}): void {
+    /*#static*/ if (INOUT) {
+      assert(!this.#refreshActr && !this.#refreshEslr);
+      if (actr instanceof ReplActr) {
+        assert(this.#replActr_m.hasValue(actr));
+      }
+      if (eslr instanceof EdtrBaseScrolr) {
+        assert(this.eslr_ss.includes(eslr));
+      }
+    }
+    this.#refreshActr = actr;
+    this.#refreshEslr = eslr;
+    if (eslr instanceof EdtrBaseScrolr && !actr) {
+      const lexr = eslr.lexr;
+      /** if `lexr` is used by other EdtrBaseScrolr? */
+      let inuse = false;
+      for (const eslr_1 of this.eslr_ss) {
+        if (eslr_1 !== eslr && (eslr_1 as EdtrBaseScrolr).lexr === lexr) {
+          inuse = true;
+          break;
+        }
+      }
+      if (inuse) {
+        this.#refreshActr = "none";
+      } else {
+        for (const actr of this.#replActr_m.values()) {
+          if (actr.lexr_$ === lexr) {
+            this.#refreshActr = actr;
+            break;
+          }
+        }
+      }
+    }
+
     const doState_save = this.#doState;
     this.#doState = BufrDoState.doing;
 
@@ -751,12 +822,12 @@ export class Bufr {
         this.lastLine_$.lidx_1,
         this.lastLine_$.uchrLen,
       ),
-      txt: text_x ?? this.getTextA(),
+      txt: txt ?? this.getTextA(),
     };
     // console.log({ replin });
     const repl = new Repl(this, replin);
     repl.replFRun();
-    if (doq_x) {
+    if (doq) {
       this.#lastRepl = repl;
       this.modified = true;
 
@@ -765,6 +836,8 @@ export class Bufr {
     }
 
     this.#doState = doState_save;
+    this.#refreshActr = undefined;
+    this.#refreshEslr = undefined;
   }
 
   /** @headconst @param repl_x */
@@ -839,4 +912,6 @@ export class Bufr {
   //   return `[#${lineId_a.join(", ")}]`;
   // }
 }
+
+export const dumpBufr = new Bufr();
 /*80--------------------------------------------------------------------------*/

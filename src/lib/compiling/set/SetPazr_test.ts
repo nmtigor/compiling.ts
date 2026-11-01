@@ -29,7 +29,7 @@ Stnode.FilterDepth = 100;
 const init_ = (text_x?: string | string[]) => {
   lexr.reset_Lexr();
   pazr.reset_Pazr();
-  bufr.repl_actr.init(lexr, pazr);
+  bufr.getReplActr("set").init(lexr, pazr);
 
   if (text_x) repl(rv(0, 0), text_x);
 };
@@ -118,8 +118,8 @@ describe("SetPazr.paz_impl$()", () => {
 
     repl(ran(0).rv, "abc");
     assertEquals(pazr._err_, [["BinaryErr,1", [
+      { msg: ErrMsg.set_binaryop_no_rhs },
       { msg: ErrMsg.set_inval_binary_op, rv: "[0-27,0-30)", txt: "fuzykey" },
-      { msg: ErrMsg.set_binaryerr_no_rhs },
     ]]]);
     assertEquals(pazr.drtSn_$?._oldInfo_.info, undefined);
     assertEquals(
@@ -314,7 +314,7 @@ describe("SetPazr.paz_impl$()", () => {
 
     repl(rv(0, 0), "1∩");
     assertEquals(pazr._err_, [["Intersect,1", [
-      { msg: ErrMsg.set_intersect_no_rhs },
+      { msg: ErrMsg.set_binaryop_no_rhs },
     ]]]);
     assertEquals(pazr.drtSn_$?._oldInfo_.info, undefined);
     assertEquals(
@@ -359,7 +359,7 @@ describe("SetPazr.paz_impl$()", () => {
     1∩2\
     */
     assertEquals(pazr._err_, [["Subtract,3", [
-      { msg: ErrMsg.set_subtract_no_rhs },
+      { msg: ErrMsg.set_binaryop_no_rhs },
     ]]]);
     assertEquals(
       pazr.drtSn_$?._oldInfo_.info,
@@ -425,7 +425,7 @@ describe("SetPazr.paz_impl$()", () => {
     1∩2\3∪
     */
     assertEquals(pazr._err_, [["Union,1", [
-      { msg: ErrMsg.set_union_no_rhs },
+      { msg: ErrMsg.set_binaryop_no_rhs },
     ]]]);
     assertEquals(pazr.drtSn_$?._oldInfo_.info, undefined);
     assertEquals(
@@ -532,8 +532,8 @@ describe("SetPazr.paz_impl$()", () => {
         { msg: ErrMsg.set_unexp_tk, rv: "[0-0,0-1)", txt: "paren_open" },
       ]],
       ["BinaryErr,1", [
+        { msg: ErrMsg.set_binaryop_no_rhs },
         { msg: ErrMsg.set_inval_binary_op, rv: "[0-1,0-2)", txt: "paren_open" },
-        { msg: ErrMsg.set_binaryerr_no_rhs },
       ]],
     ]);
     assertEquals(pazr.drtSn_$?._oldInfo_.info, undefined);
@@ -557,8 +557,8 @@ describe("SetPazr.paz_impl$()", () => {
         { msg: ErrMsg.set_unexp_tk, rv: "[0-1,0-2)", txt: "intersect" },
       ]],
       ["BinaryErr,1", [
+        { msg: ErrMsg.set_binaryop_no_rhs },
         { msg: ErrMsg.set_inval_binary_op, rv: "[0-2,0-3)", txt: "fuzykey" },
-        { msg: ErrMsg.set_binaryerr_no_rhs },
       ]],
       ["Set,0", [
         { msg: ErrMsg.set_no_cloz_paren },

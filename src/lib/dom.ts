@@ -3,6 +3,7 @@
  * @license MIT
  ******************************************************************************/
 
+import { TagNS } from "@fe-cpl/html/alias.ts";
 import type { Pos } from "@fe-edt/alias.ts";
 import { DENO } from "../preNs.ts";
 import type { CSSStyle, loff_t, uint, unum } from "./alias.ts";
@@ -54,6 +55,9 @@ declare global {
      * global event listeners. (see uses of `global.mw?.off()`)
      */
     keepPop?: boolean;
+
+    runr_1?: (() => void) | undefined;
+    runr_2?: (() => void) | undefined;
   }
 
   interface WheelEvent {
@@ -148,6 +152,10 @@ declare global {
     /** In Cypress, it seems to be able to access data only through DOM. */
     "cy.any": any;
   }
+
+  interface ParentNode {
+    apd(...nodes: (Node | string)[]): this;
+  }
 }
 
 if (globalThis.Node) {
@@ -206,6 +214,11 @@ if (globalThis.Node) {
     }
 
     // if( rhs && rhs[test_ref_sym] ) rhs[ $ref_test ] = this;
+  };
+
+  (Node.prototype as ParentNode).apd = function (this, ...nodes) {
+    this.append(...nodes);
+    return this;
   };
 }
 /*64----------------------------------------------------------*/
@@ -711,33 +724,58 @@ if (globalThis.Text) {
 }
 /*64----------------------------------------------------------*/
 
-type HTMLRet_<NN extends string> = NN extends keyof HTMLElementTagNameMap
-  ? HTMLElementTagNameMap[NN]
+type HTMLRet_<TN extends string> = TN extends keyof HTMLElementTagNameMap
+  ? HTMLElementTagNameMap[TN]
   : HTMLElement;
-export function html<NN extends string>(
-  nodeName_x: NN,
+/**
+ * @const @param tagname_x
+ * @const @param text_x
+ * @headconst @param doc_x
+ */
+export function html<TN extends string>(
+  tagname_x: TN,
   text_x?: string,
   doc_x = document,
 ) {
-  const ret = doc_x.createElement(nodeName_x);
+  const ret = doc_x.createElement(tagname_x);
   if (text_x) ret.textContent = text_x;
-  return ret as HTMLRet_<NN>;
+  return ret as HTMLRet_<TN>;
 }
+/**
+ * @const @param text_x
+ * @headconst @param doc_x
+ */
 export function div(text_x?: string, doc_x = document) {
   return html("div", text_x, doc_x);
 }
+/**
+ * @const @param text_x
+ * @headconst @param doc_x
+ */
 export function span(text_x?: string, doc_x = document) {
   return html("span", text_x, doc_x);
 }
 
-type SVGRet_<NN extends string> = NN extends keyof SVGElementTagNameMap
-  ? SVGElementTagNameMap[NN]
+type SVGRet_<TN extends string> = TN extends keyof SVGElementTagNameMap
+  ? SVGElementTagNameMap[TN]
   : SVGElement;
-export function svg<NN extends string>(nodeName: NN, doc = document) {
-  return doc.createElementNS(
-    "http://www.w3.org/2000/svg",
-    nodeName,
-  ) as SVGRet_<NN>;
+/**
+ * @const @param tagname_x
+ * @headconst @param doc_x
+ */
+export function svg<TN extends string>(tagname_x: TN, doc_x = document) {
+  return doc_x.createElementNS(TagNS.SVG, tagname_x) as SVGRet_<TN>;
+}
+
+type MathMLRet_<TN extends string> = TN extends keyof MathMLElementTagNameMap
+  ? MathMLElementTagNameMap[TN]
+  : MathMLElement;
+/**
+ * @const @param tagname_x
+ * @headconst @param doc_x
+ */
+export function mathml<TN extends string>(tagname_x: TN, doc_x = document) {
+  return doc_x.createElementNS(TagNS.MathML, tagname_x) as MathMLRet_<TN>;
 }
 /*64----------------------------------------------------------*/
 

@@ -111,24 +111,37 @@ export abstract class Snt {
   }
   /* ~ */
 
-  /* #eran */
-  /** @using */
-  #eran?: ERan | undefined;
-  /** @final */
-  protected get eran$(): ERan {
-    return this.#eran ??= g_eran_fac.oneMore();
+  /* #eran_o */
+  #eran_o?:
+    | Record</** EdtrBaseScrolr.id */ Id_t, /** @using */ ERan | undefined>
+    | undefined;
+  /**
+   * @final
+   * @const @param id_x EdtrBaseScrolr.id
+   */
+  protected getERan$(id_x: Id_t): ERan {
+    return (this.#eran_o ??= {})[id_x] ??= g_eran_fac.oneMore();
   }
-  /** @final */
-  get range_$(): Range {
-    return this.eran$.range;
+  // /**
+  //  * @final
+  //  * @const @param id_x EdtrBaseScrolr.id
+  //  */
+  // protected getRange$(id_x: Id_t): Range | undefined {
+  //   return this.getERan$(id_x).range;
+  // }
+  /** @const @param id_x EdtrBaseScrolr.id */
+  #rangeOf(id_x: Id_t): Range | undefined {
+    return this.#eran_o?.[id_x]?.range;
   }
 
   /** @final */
   revERan(): void {
-    if (this.#eran) {
-      this.#eran.rev();
-      this.#eran = undefined;
+    if (!this.#eran_o) return;
+
+    for (const eran of Object.values(this.#eran_o)) {
+      eran?.rev();
     }
+    this.#eran_o = undefined;
   }
 
   /** @headconst @param eranr_x */
@@ -157,7 +170,8 @@ export abstract class Snt {
     lastLidx_x: lnum_t,
   ): boolean {
     if (this.sntLastLidx_1 < frstLidx_x || lastLidx_x < this.sntFrstLidx_1) {
-      this.revERan();
+      const range = this.#rangeOf(eranr_x.id);
+      if (range) hl_x.delete(range);
       return false;
     }
 

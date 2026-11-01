@@ -97,13 +97,15 @@ export const csscNameMapData = [
   /* Orange Colors */
   ["orange", "#ffa500"], ["darkorange", "#ff8c00"],
   ["coral", "#ff7f50"], ["tomato", "#ff6347"],
-  ["orangered", "#ff4500"], /* Yellow Colors */
+  ["orangered", "#ff4500"], 
+  /* Yellow Colors */
   ["gold", "#ffd700"], ["yellow", "#ffff00"],
   ["lightyellow", "#ffffe0"], ["lemonchiffon", "#fffacd"],
   ["lightgoldenrodyellow", "#fafad2"], ["papayawhip", "#ffefd5"],
   ["moccasin", "#ffe4b5"], ["peachpuff", "#ffdab9"],
   ["palegoldenrod", "#eee8aa"], ["khaki", "#f0e68c"],
-  ["darkkhaki", "#bdb76b"], /* Green Colors */
+  ["darkkhaki", "#bdb76b"], 
+  /* Green Colors */
   ["greenyellow", "#adff2f"], ["chartreuse", "#7fff00"],
   ["lawngreen", "#7cfc00"], ["lime", "#00ff00"],
   ["limegreen", "#32cd32"], ["palegreen", "#98fb98"],

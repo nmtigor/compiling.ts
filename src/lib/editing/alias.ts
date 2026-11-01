@@ -11,10 +11,13 @@ import type { uint8 } from "../alias.ts";
 export const enum EdtrType {
   unknown = 1,
   plain,
-  set_code,
-  mdext_code,
-  mdext_rich,
+  set,
+  html,
 }
+
+export type EdtrMode = "code" | "rich";
+/* alias_v */
+// const vEdtrMode
 
 export type Pos = { left: number; top: number };
 

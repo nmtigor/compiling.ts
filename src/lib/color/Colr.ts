@@ -79,6 +79,8 @@ type ColrTyp_ =
   | "hex"
   | "name";
 
+/* Oklab vs HCT: https://share.google/aimode/WHwvvC1Bn2GUJpzhE */
+
 /** @final */
 export class Colr {
   static #ID = 0 as Id_t;

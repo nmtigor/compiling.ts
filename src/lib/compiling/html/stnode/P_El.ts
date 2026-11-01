@@ -11,13 +11,18 @@ import { SpecialCtnrEl } from "./SpecialCtnrEl.ts";
 
 /** @final */
 export class P_El extends SpecialCtnrEl {
+  private constructor(insmod_x: Insmod, tk_x: HTMLTk) {
+    super(insmod_x, "p", tk_x);
+    this.contCat$ = ContCat.flow | ContCat.palpable;
+  }
   /**
    * @const @param insmod_x
    * @const @param tk_x
    */
-  constructor(insmod_x: Insmod, tk_x: HTMLTk) {
-    super(insmod_x, "p", tk_x);
-    this.contCat$ = ContCat.flow | ContCat.palpable;
+  static create(insmod_x: Insmod, tk_x: HTMLTk) {
+    const ret = new P_El(insmod_x, tk_x);
+    ret.observeTheme();
+    return ret;
   }
 }
 /*80--------------------------------------------------------------------------*/

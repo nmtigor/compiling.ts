@@ -20,7 +20,7 @@ Object.assign(test_o, { bufr, lexr } as Partial<TestO>);
 
 const init_ = (text_x?: string | string[]) => {
   lexr.reset_Lexr();
-  bufr.repl_actr.init(lexr);
+  bufr.getReplActr("txt").init(lexr);
 
   if (text_x) repl(rv(0, 0), text_x);
 };
