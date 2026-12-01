@@ -50,3 +50,11 @@ export async function tryCatch<T, E = Error>(
   }
 }
 /*80--------------------------------------------------------------------------*/
+
+/** @const @param fn_x */
+export const usingFinalTask = (fn_x: () => void) => {
+  return {
+    [Symbol.dispose]: fn_x,
+  };
+};
+/*80--------------------------------------------------------------------------*/

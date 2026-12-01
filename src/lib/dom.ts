@@ -5,6 +5,7 @@
 
 import { TagNS } from "@fe-cpl/html/alias.ts";
 import type { Pos } from "@fe-edt/alias.ts";
+import type {} from "@navigation";
 import { DENO } from "../preNs.ts";
 import type { CSSStyle, loff_t, uint, unum } from "./alias.ts";
 import type { Vuu } from "./cv.ts";
@@ -22,6 +23,8 @@ declare global {
     DocumentEventMap,
     HTMLVideoElementEventMap,
     // MediaQueryListEventMap,
+    NavigationEventMap,
+    NavigationHistoryEntryEventMap,
     OfflineAudioContextEventMap,
     ServiceWorkerEventMap,
     WindowEventMap,

@@ -92,7 +92,7 @@ describe("Tokenizer", () => {
         const p_ = /\\u([0-9A-Fa-f]{4})/g;
         /** replacement */
         const r_ = (_: unknown, grp: string) =>
-          String.fromCharCode(parseInt(grp, 16));
+          String.fromCharCode(Number.parseInt(grp, 16));
         t_x.input = t_x.input.replaceAll(p_, r_);
         for (const tr of t_x.output) {
           for (let i = 0; i < tr.length; i++) {

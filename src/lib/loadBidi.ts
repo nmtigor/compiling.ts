@@ -4,9 +4,9 @@
  ******************************************************************************/
 
 import { _TRACE } from "../preNs.ts";
-import type { Chr } from "./alias_v.ts";
 import type { ChrTypName, UChr, uint } from "./alias.ts";
 import { ChrTyp } from "./alias.ts";
+import type { Chr } from "./alias_v.ts";
 import { trace } from "./util/trace.ts";
 /*80--------------------------------------------------------------------------*/
 
@@ -57,8 +57,8 @@ function parseCharacterMap(
     } else {
       prevPair = entry_y;
       let [a, b]: (string | Chr)[] = entry_y.split(">");
-      a = String.fromCodePoint(lastCode += parseInt(a, RADIX));
-      b = String.fromCodePoint(lastCode += parseInt(b, RADIX));
+      a = String.fromCodePoint(lastCode += Number.parseInt(a, RADIX), 10);
+      b = String.fromCodePoint(lastCode += Number.parseInt(b, RADIX), 10);
       map.set(a as Chr, b as Chr);
       reverseMap?.set(b as Chr, a as Chr);
     }
@@ -82,8 +82,8 @@ export async function loadBidi() {
       // let lastCode = 0;
       // DATA[typ as ChrTypName].split(",").forEach((r_y) => {
       //   const [skip_s, step_s] = r_y.split("+");
-      //   const skip = parseInt(skip_s, 36);
-      //   const step = step_s ? parseInt(step_s, 36) : 0;
+      //   const skip = Number.parseInt(skip_s, 36);
+      //   const step = step_s ? Number.parseInt(step_s, 36) : 0;
       //   chrTyp_m_.set(lastCode += skip, ChrTyp[typ as ChrTypName]);
       //   for (let i = 0; i < step; i++) {
       //     chrTyp_m_.set(++lastCode, ChrTyp[typ as ChrTypName]);
@@ -103,16 +103,16 @@ export async function loadBidi() {
         if (uc_ !== "," && i !== iI) {
           if (uc_ === "+") {
             state = true;
-            lastCode = strt = lastCode + parseInt(temp, 36);
+            lastCode = strt = lastCode + Number.parseInt(temp, 36);
             temp = "";
           } else {
             temp += uc_;
           }
         } else {
           if (state) {
-            stop = strt! + parseInt(temp, 36);
+            stop = strt! + Number.parseInt(temp, 36);
           } else {
-            lastCode = strt = lastCode + parseInt(temp, 36);
+            lastCode = strt = lastCode + Number.parseInt(temp, 36);
             stop = strt;
           }
           state = false;

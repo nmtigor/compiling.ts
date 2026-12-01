@@ -6,6 +6,7 @@
 import { composite } from "@fe-lib/jslang.ts";
 import { INOUT } from "../../preNs.ts";
 import type { id_t, uint } from "../alias.ts";
+import type { ClassId } from "../alias_v.ts";
 import { assert, fail } from "../util.ts";
 /*80--------------------------------------------------------------------------*/
 
@@ -18,9 +19,9 @@ export type Cf<V> = (a: V, b: V) => boolean;
 export class SortedSet<V> {
   static #ID = 0 as id_t;
   readonly id = ++SortedSet.#ID as id_t;
-  /** @final */
+  /** @final @const */
   get class_id() {
-    return `${this.constructor.name}_${this.id}`;
+    return `${this.constructor.name}_${this.id}` as ClassId;
   }
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 

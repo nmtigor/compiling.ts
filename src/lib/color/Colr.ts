@@ -191,7 +191,7 @@ export class Colr {
    * `in( this.#hex !== undefined)`
    */
   #byHex(): void {
-    const i_: uint32 = parseInt(this.#hex!.slice(1), 16);
+    const i_: uint32 = Number.parseInt(this.#hex!.slice(1), 16);
     switch (this.#hex!.length) {
       case 7:
         this.#red = redFromArgb(i_);
@@ -290,16 +290,16 @@ export class Colr {
       let tmp_a = cssc_x.replace(/[^\.\d,]/g, "").split(",");
       let compo_a: [number, number, number, number?];
       if (tmp_a.length >= 3) {
-        compo_a = tmp_a.map((s) => parseFloat(s)) as any;
+        compo_a = tmp_a.map((s) => Number.parseFloat(s)) as any;
       } else {
         tmp_a = cssc_x.replace(/[^\.\d /]/g, "").split(/ +/);
         compo_a = [
-          parseFloat(tmp_a[0]),
-          parseFloat(tmp_a[1]),
-          parseFloat(tmp_a[2]),
+          Number.parseFloat(tmp_a[0]),
+          Number.parseFloat(tmp_a[1]),
+          Number.parseFloat(tmp_a[2]),
         ];
         if (tmp_a.length > 3) {
-          compo_a.push(parseFloat(tmp_a.at(-1)!));
+          compo_a.push(Number.parseFloat(tmp_a.at(-1)!));
         }
       }
       if (cssc_x.startsWith("rgb")) {
@@ -523,7 +523,7 @@ export class Colr {
     if (!this.#hex || this.#hex.length === 7) {
       this.#alpha = 1;
     } else {
-      const i_: uint32 = parseInt(this.#hex.slice(1), 16);
+      const i_: uint32 = Number.parseInt(this.#hex.slice(1), 16);
       this.#alpha = (i_ & 0xFF) / 0xFF;
     }
     return this.#alpha;

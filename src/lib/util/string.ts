@@ -169,12 +169,12 @@ export const unescapeString = (_x: string): string =>
   _x.replace(/\\(u[0-9a-fA-F]{4}|u\{[0-9a-fA-F]+\}|.)/g, (_, esc_y) => {
     if (esc_y.startsWith("u{")) {
       const hex = esc_y.slice(2, -1);
-      return String.fromCodePoint(parseInt(hex, 16));
+      return String.fromCodePoint(Number.parseInt(hex, 16));
     }
 
     if (esc_y.startsWith("u")) {
       const hex = esc_y.slice(1);
-      return String.fromCodePoint(parseInt(hex, 16));
+      return String.fromCodePoint(Number.parseInt(hex, 16));
     }
 
     return ctrlChr_m_[esc_y] || esc_y;

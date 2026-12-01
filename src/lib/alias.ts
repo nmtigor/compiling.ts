@@ -92,7 +92,12 @@ export type DeepWritable<T> = {
   -readonly [P in keyof T]: DeepWritable<T[P]>;
 };
 //#endregion
+
+//#region Writable<>
+export type AssertExtends<T extends U, U> = true;
+//#endregion
 /*64----------------------------------------------------------*/
+/* number */
 
 /* alias_v */
 //jjjj TOCLEANUP
@@ -192,8 +197,8 @@ export type id_t = uint;
 /** Count one "\t" as 1 */
 export type loff_t = uint32;
 export type ldt_t = int32;
-export const LoffUNDEFINED: loff_t = -1_000_000_001;
-export const LoffMAX: loff_t = 1_000_000_000;
+export const LofsUNDEFINED: loff_t = -1_000_000_001;
+export const LofsMAX: loff_t = 1_000_000_000;
 /** Count one "\t" as e.g. 2, 4, 8 */
 export type lcol_t = loff_t;
 
@@ -263,6 +268,10 @@ export type ChrTypName = keyof typeof ChrTyp;
 // export type ULID = Brand<string, "ULID">;
 // export const vULID = v.pipe(v.string(), v.ulid(), v.brand("ULID"));
 /* ~ */
+/*49-------------------------------------------*/
+
+/* alias_v */
+// export type ClassId = string;
 /*64----------------------------------------------------------*/
 /* number array */
 

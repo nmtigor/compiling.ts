@@ -5,7 +5,7 @@
 
 import { _TRACE, DEBUG, INOUT } from "../../preNs.ts";
 import { LnumMAX } from "../alias.ts";
-import type { Id_t } from "../alias_v.ts";
+import type { ClassId, Id_t } from "../alias_v.ts";
 import { assert, fail } from "../util.ts";
 import * as Is from "../util/is.ts";
 import type { Cf } from "../util/SortedSet.ts";
@@ -40,9 +40,9 @@ class SortedReplin_ extends SortedSet<Replin> {
 export class Repl {
   static #ID = 0 as Id_t;
   readonly id = ++Repl.#ID as Id_t;
-  /** @final */
+  /** @final @const */
   get class_id() {
-    return `${this.constructor.name}_${this.id}`;
+    return `${this.constructor.name}_${this.id}` as ClassId;
   }
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 

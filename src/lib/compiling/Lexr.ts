@@ -6,7 +6,7 @@
 import { _TRACE, DEBUG, INOUT } from "../../preNs.ts";
 import type { int, ldt_t, loff_t, uint } from "../alias.ts";
 import { LnumMAX } from "../alias.ts";
-import type { Id_t, UInt16 } from "../alias_v.ts";
+import type { ClassId, Id_t, UInt16 } from "../alias_v.ts";
 import "../jslang.ts";
 import { assert, fail, out } from "../util.ts";
 import { ASCIIWs_a, isWs, ws_a } from "../util/string.ts";
@@ -30,9 +30,9 @@ import { frstNon, SortedSnt_id, SortedTk_id } from "./util.ts";
 export abstract class Lexr<T extends Tok = BaseTok> {
   static #ID = 0 as Id_t;
   readonly id = ++Lexr.#ID as Id_t;
-  /** @final */
+  /** @final @const */
   get class_id() {
-    return `${this.constructor.name}_${this.id}`;
+    return `${this.constructor.name}_${this.id}` as ClassId;
   }
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 

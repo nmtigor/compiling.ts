@@ -5,8 +5,8 @@
 
 import { _TREE, INOUT } from "../../preNs.ts";
 import type { BufrDir, lnum_t, loff_t, UChr, uint, unum } from "../alias.ts";
-import { LnumMAX, LoffMAX } from "../alias.ts";
-import type { Id_t, Ts_t, UInt16 } from "../alias_v.ts";
+import { LnumMAX, LofsMAX } from "../alias.ts";
+import type { ClassId, Id_t, Ts_t, UInt16 } from "../alias_v.ts";
 import type { Bidir } from "../Bidi.ts";
 import { Bidi } from "../Bidi.ts";
 import "../jslang.ts";
@@ -28,9 +28,9 @@ import { lineBSizeO, lineFrstTkO, lineLastTkO } from "./util.ts";
 export class Line implements Bidir {
   static #ID = 0 as Id_t;
   readonly id = ++Line.#ID as Id_t;
-  /** @final */
+  /** @final @const */
   get class_id() {
-    return `${this.constructor.name}_${this.id}`;
+    return `${this.constructor.name}_${this.id}` as ClassId;
   }
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 
@@ -541,7 +541,7 @@ export class Line implements Bidir {
 
   /** @const @param text_x */
   @out((self: Line) => {
-    assert(self.text$.length < LoffMAX);
+    assert(self.text$.length < LofsMAX);
   })
   resetText_$(text_x?: string): this {
     this.text$ = text_x ?? "";

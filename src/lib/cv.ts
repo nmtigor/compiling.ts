@@ -4,7 +4,7 @@
  ******************************************************************************/
 
 import { CYPRESS } from "../preNs.ts";
-import type { Id_t } from "./alias_v.ts";
+import type { ClassId, Id_t } from "./alias_v.ts";
 import type { CSSStyle } from "./alias.ts";
 import { svg } from "./dom.ts";
 import { mix } from "./jslang.ts";
@@ -59,12 +59,13 @@ declare global {
 export abstract class Vuu<C extends Coo = Coo, E extends Element = Element> {
   static #ID = 0 as Id_t;
   readonly id = ++Vuu.#ID as Id_t;
+  /** @const */
   get class() {
     return this.constructor.name;
   }
-  /** @final */
+  /** @final @const */
   get class_id() {
-    return `${this.class}_${this.id}`;
+    return `${this.class}_${this.id}` as ClassId;
   }
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 

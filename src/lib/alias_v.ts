@@ -25,6 +25,7 @@ import type {
 export type Brand<T, TBrand extends v.BrandName> = T & v.Brand<TBrand>;
 //#endregion
 /*64----------------------------------------------------------*/
+/* number */
 
 //jjjj TOCLEANUP
 // /* Not `declare const $brand: unique symbol` because it's used in `v.object()`. */
@@ -94,6 +95,9 @@ export type Chr = Brand<string, "Chr">;
 
 export type ULID = Brand<string, "ULID">;
 export const vULID = v.pipe(v.string(), v.ulid(), v.brand("ULID"));
+/*49-------------------------------------------*/
+
+export type ClassId = Brand<string, "ClassId">;
 /*80--------------------------------------------------------------------------*/
 /* fe */
 

@@ -1342,8 +1342,9 @@ export class MdextLexr extends Lexr<MdextTok> {
             ucod !== /* ")" */ 0x29 && ucod !== /* "." */ 0x2E
           ) return false;
 
-          start = parseInt(
+          start = Number.parseInt(
             poc_u.line.text.slice(this.#poc.loff_$, poc_u.loff_$),
+            10,
           );
           if (ctnr_x instanceof Paragraph && start !== 1) return false;
         }

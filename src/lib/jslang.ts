@@ -625,7 +625,13 @@ Reflect.defineProperty(Float64Array.prototype, "eql", {
 
 declare global {
   interface Map<K, V> {
+    /** @const @param val_x */
     hasValue(val_x: V): boolean;
+    /**
+     * @const @param key_x
+     * @const @param retVal_x
+     */
+    gesert<V1 extends V>(key_x: K, retVal_x: V1): V1;
     /** Same as {@linkcode getOrInsert()} */
     upsertv(key: K, defaultValue: V): V;
     /** Same as {@linkcode getOrInsertComputed()} */
@@ -638,6 +644,11 @@ Map.prototype.hasValue = function (this, val_x) {
     if (val === val_x) return true;
   }
   return false;
+};
+
+Map.prototype.gesert = function (this, key_x, retVal_x) {
+  this.set(key_x, retVal_x);
+  return retVal_x;
 };
 
 Reflect.defineProperty(Map.prototype, "upsertv", {

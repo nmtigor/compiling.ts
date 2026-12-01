@@ -1077,176 +1077,176 @@ describe("Compiling BlockQuote", () => {
       ]);
       assertEquals(lexr._abadnSnt_2_sa_._reprSorted_(), []);
 
-      //   tkId_a = lexr._tkId_a_;
-      //   /*
-      //   > p
-      //   > n
-      //   */
-      //   repl(rv(1, 2), "\n> "); // ⭐
-      //   /*
-      //   > p
-      //   >·
-      //   > n
-      //   */
-      //   assertEquals(lexr.curLexTk_$._Repr_(), [
-      //     /* deno-fmt-ignore */ [
-      //       "strtBdry[0-0)", "block_quote_marker[0-0,0-1)", "text[0-2,0-3)",
-      //       "block_quote_marker[1-0,1-1)",
-      //       "block_quote_marker[2-0,2-1)", "text[2-2,2-3)",
-      //     ],
-      //     "stopBdry[2-3)",
-      //     [],
-      //   ]);
-      //   assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
-      //   tkId_a_1 = lexr._tkId_a_;
-      //   assertEquals(tkId_a_1[1], tkId_a[1]);
-      //   assertEquals(tkId_a_1[3], tkId_a[3]);
-      //   assertEquals(
-      //     pazr.root?._toHTML_(lexr),
-      //     ["<blockquote>", "<p>p</p>", "<p>n</p>", "</blockquote>"].join("\n"),
-      //   );
-      //   assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
-      //   assertEquals(lexr._relexd_, true);
-      //   assertEquals(pazr.reusdSn_ss_$._repr_(), []);
-      //   assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
-      //   assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
-      //     "block_quote_marker[0-0,0-1)2",
-      //     "block_quote_marker[1-0,1-1)",
-      //   ]);
-      //   assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
-      //   assertEquals(lexr.abadnSnt_ss_$._reprSorted_(), []);
-      //   assertEquals(lexr._reusdSnt_2_ss_._reprSorted_(), [
-      //     "text[0-2,0-3)",
-      //     "text[1-2,1-3)",
-      //   ]);
-      //   assertEquals(lexr._abadnSnt_2_sa_._reprSorted_(), []);
+      tkId_a = lexr._tkId_a_;
+      /*
+        > p
+        > n
+        */
+      repl(rv(1, 2), "\n> "); // ⭐
+      /*
+        > p
+        >·
+        > n
+        */
+      assertEquals(lexr.curLexTk_$._Repr_(), [
+        /* deno-fmt-ignore */ [
+            "strtBdry[0-0)", "block_quote_marker[0-0,0-1)", "text[0-2,0-3)",
+            "block_quote_marker[1-0,1-1)",
+            "block_quote_marker[2-0,2-1)", "text[2-2,2-3)",
+          ],
+        "stopBdry[2-3)",
+        [],
+      ]);
+      assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
+      tkId_a_1 = lexr._tkId_a_;
+      assertEquals(tkId_a_1[1], tkId_a[1]);
+      assertEquals(tkId_a_1[3], tkId_a[3]);
+      assertEquals(
+        pazr.root?._toHTML_(lexr),
+        ["<blockquote>", "<p>p</p>", "<p>n</p>", "</blockquote>"].join("\n"),
+      );
+      assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
+      assertEquals(lexr._relexd_, true);
+      assertEquals(pazr.reusdSn_ss_$._repr_(), []);
+      assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
+      assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
+        "block_quote_marker[0-0,0-1)2",
+        "block_quote_marker[1-0,1-1)",
+      ]);
+      assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
+      assertEquals(lexr.abadnSnt_ss_$._reprSorted_(), []);
+      assertEquals(lexr._reusdSnt_2_ss_._reprSorted_(), [
+        "text[0-2,0-3)",
+        "text[1-2,1-3)",
+      ]);
+      assertEquals(lexr._abadnSnt_2_sa_._reprSorted_(), []);
 
-      //   tkId_a = lexr._tkId_a_;
-      //   /*
-      //   > p
-      //   >·
-      //   > n
-      //   */
-      //   undo();
-      //   /*
-      //   > p
-      //   > n
-      //   */
-      //   assertEquals(lexr.curLexTk_$._Repr_(), [
-      //     /* deno-fmt-ignore */ [
-      //       "strtBdry[0-0)", "block_quote_marker[0-0,0-1)", "text[0-2,0-3)",
-      //       "block_quote_marker[1-0,1-1)", "text[1-2,1-3)",
-      //     ],
-      //     "stopBdry[1-3)",
-      //     [],
-      //   ]);
-      //   assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
-      //   tkId_a_1 = lexr._tkId_a_;
-      //   assertEquals(tkId_a_1[1], tkId_a[1]);
-      //   assertEquals(tkId_a_1[3], tkId_a[3]);
-      //   assertEquals(
-      //     pazr.root?._toHTML_(lexr),
-      //     ["<blockquote>", "<p>p", "n</p>", "</blockquote>"].join("\n"),
-      //   );
-      //   assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
-      //   assertEquals(lexr._relexd_, false);
-      //   assertEquals(pazr.reusdSn_ss_$._repr_(), [
-      //     "Paragraph,2 [ text[0-2,0-3), text[2-2,2-3) ]",
-      //   ]);
-      //   assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
-      //   assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
-      //   assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
-      //     "block_quote_marker[0-0,0-1)",
-      //     "block_quote_marker[1-0,1-1)",
-      //   ]);
-      //   assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
-      //   assertEquals(lexr.abadnSnt_ss_$._reprSorted_(), []);
-      //   assertEquals(lexr._reusdSnt_2_ss_._reprSorted_(), [
-      //     "text[0-2,0-3)",
-      //     "text[2-2,2-3)",
-      //   ]);
-      //   assertEquals(lexr._abadnSnt_2_sa_._reprSorted_(), []);
+      tkId_a = lexr._tkId_a_;
+      /*
+        > p
+        >·
+        > n
+        */
+      undo();
+      /*
+        > p
+        > n
+        */
+      assertEquals(lexr.curLexTk_$._Repr_(), [
+        /* deno-fmt-ignore */ [
+            "strtBdry[0-0)", "block_quote_marker[0-0,0-1)", "text[0-2,0-3)",
+            "block_quote_marker[1-0,1-1)", "text[1-2,1-3)",
+          ],
+        "stopBdry[1-3)",
+        [],
+      ]);
+      assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
+      tkId_a_1 = lexr._tkId_a_;
+      assertEquals(tkId_a_1[1], tkId_a[1]);
+      assertEquals(tkId_a_1[3], tkId_a[3]);
+      assertEquals(
+        pazr.root?._toHTML_(lexr),
+        ["<blockquote>", "<p>p", "n</p>", "</blockquote>"].join("\n"),
+      );
+      assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
+      assertEquals(lexr._relexd_, false);
+      assertEquals(pazr.reusdSn_ss_$._repr_(), [
+        "Paragraph,2 [ text[0-2,0-3), text[2-2,2-3) ]",
+      ]);
+      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
+      assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
+      assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
+        "block_quote_marker[0-0,0-1)",
+        "block_quote_marker[1-0,1-1)",
+      ]);
+      assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
+      assertEquals(lexr.abadnSnt_ss_$._reprSorted_(), []);
+      assertEquals(lexr._reusdSnt_2_ss_._reprSorted_(), [
+        "text[0-2,0-3)",
+        "text[2-2,2-3)",
+      ]);
+      assertEquals(lexr._abadnSnt_2_sa_._reprSorted_(), []);
 
-      //   repl(ran(1).rv, "\n>");
-      //   /*
-      //   > p
-      //   > n
-      //   >
-      //  */
-      //   assertEquals(lexr.curLexTk_$._Repr_(), [
-      //     /* deno-fmt-ignore */ [
-      //       "strtBdry[0-0)", "block_quote_marker[0-0,0-1)", "text[0-2,0-3)",
-      //       "block_quote_marker[1-0,1-1)", "text[1-2,1-3)",
-      //       "block_quote_marker[2-0,2-1)",
-      //     ],
-      //     "stopBdry[2-1)",
-      //     [],
-      //   ]);
-      //   assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
-      //   assertEquals(
-      //     pazr.root?._toHTML_(lexr),
-      //     ["<blockquote>", "<p>p", "n</p>", "</blockquote>"].join("\n"),
-      //   );
-      //   assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
-      //   assertEquals(lexr._relexd_, true);
-      //   assertEquals(pazr.reusdSn_ss_$._repr_(), [
-      //     "Paragraph,2 [ text[0-2,0-3), text[1-2,1-3) ]",
-      //   ]);
-      //   assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
-      //   assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
-      //   assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
-      //     "block_quote_marker[0-0,0-1)2",
-      //     "block_quote_marker[1-0,1-1)",
-      //   ]);
-      //   assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
-      //   assertEquals(lexr.abadnSnt_ss_$._reprSorted_(), []);
-      //   assertEquals(lexr._reusdSnt_2_ss_._reprSorted_(), [
-      //     "text[0-2,0-3)",
-      //     "text[1-2,1-3)",
-      //   ]);
-      //   assertEquals(lexr._abadnSnt_2_sa_._reprSorted_(), []);
+      repl(ran(1).rv, "\n>");
+      /*
+        > p
+        > n
+        >
+       */
+      assertEquals(lexr.curLexTk_$._Repr_(), [
+        /* deno-fmt-ignore */ [
+            "strtBdry[0-0)", "block_quote_marker[0-0,0-1)", "text[0-2,0-3)",
+            "block_quote_marker[1-0,1-1)", "text[1-2,1-3)",
+            "block_quote_marker[2-0,2-1)",
+          ],
+        "stopBdry[2-1)",
+        [],
+      ]);
+      assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
+      assertEquals(
+        pazr.root?._toHTML_(lexr),
+        ["<blockquote>", "<p>p", "n</p>", "</blockquote>"].join("\n"),
+      );
+      assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
+      assertEquals(lexr._relexd_, true);
+      assertEquals(pazr.reusdSn_ss_$._repr_(), [
+        "Paragraph,2 [ text[0-2,0-3), text[1-2,1-3) ]",
+      ]);
+      assertStrictEquals(pazr.reusdSn_ss_$.at(0), pazr.root?._c_(0)?._c_(0));
+      assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
+      assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
+        "block_quote_marker[0-0,0-1)2",
+        "block_quote_marker[1-0,1-1)",
+      ]);
+      assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
+      assertEquals(lexr.abadnSnt_ss_$._reprSorted_(), []);
+      assertEquals(lexr._reusdSnt_2_ss_._reprSorted_(), [
+        "text[0-2,0-3)",
+        "text[1-2,1-3)",
+      ]);
+      assertEquals(lexr._abadnSnt_2_sa_._reprSorted_(), []);
 
-      //   /*
-      //   > p
-      //   > n
-      //   >
-      //   */
-      //  /* 3307 */
-      //   undo();
-      //   /*
-      //   > p
-      //   > n
-      //   */
-      //   assertEquals(lexr.curLexTk_$._Repr_(), [
-      //     /* deno-fmt-ignore */ [
-      //       "strtBdry[0-0)", "block_quote_marker[0-0,0-1)", "text[0-2,0-3)",
-      //       "block_quote_marker[1-0,1-1)", "text[1-2,1-3)",
-      //     ],
-      //     "stopBdry[1-3)",
-      //     [],
-      //   ]);
-      //   assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
-      //   assertEquals(
-      //     pazr.root?._toHTML_(lexr),
-      //     ["<blockquote>", "<p>p", "n</p>", "</blockquote>"].join("\n"),
-      //   );
-      //   assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
-      //   assertEquals(lexr._relexd_, false);
-      //   assertEquals(pazr.reusdSn_ss_$._repr_(), [
-      //     "Paragraph,2 [ text[0-2,0-3), text[1-2,1-3) ]"
-      //   ]);
-      //   assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
-      //   assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
-      //     "block_quote_marker[0-0,0-1)",
-      //     "block_quote_marker[1-0,1-1)",
-      //   ]);
-      //   assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
-      //   assertEquals(lexr.abadnSnt_ss_$._reprSorted_(), []);
-      //   assertEquals(lexr._reusdSnt_2_ss_._reprSorted_(), [
-      //     "text[0-2,0-3)",
-      //     "text[1-2,1-3)",
-      //   ]);
-      //   assertEquals(lexr._abadnSnt_2_sa_._reprSorted_(), []);
+      /*
+        > p
+        > n
+        >
+        */
+      /* 3307 */
+      undo();
+      /*
+        > p
+        > n
+        */
+      assertEquals(lexr.curLexTk_$._Repr_(), [
+        /* deno-fmt-ignore */ [
+            "strtBdry[0-0)", "block_quote_marker[0-0,0-1)", "text[0-2,0-3)",
+            "block_quote_marker[1-0,1-1)", "text[1-2,1-3)",
+          ],
+        "stopBdry[1-3)",
+        [],
+      ]);
+      assertStrictEquals(lexr.stopLexTk_$, lexr.curLexTk_$);
+      assertEquals(
+        pazr.root?._toHTML_(lexr),
+        ["<blockquote>", "<p>p", "n</p>", "</blockquote>"].join("\n"),
+      );
+      assertStrictEquals(pazr.drtSn_$, pazr.root?._c_(0));
+      assertEquals(lexr._relexd_, false);
+      assertEquals(pazr.reusdSn_ss_$._repr_(), [
+        "Paragraph,2 [ text[0-2,0-3), text[1-2,1-3) ]",
+      ]);
+      assertEquals(pazr.unrelSn_ss_$._reprSorted_(), []);
+      assertEquals(lexr.reusdSnt_ss_$._reprSorted_(), [
+        "block_quote_marker[0-0,0-1)",
+        "block_quote_marker[1-0,1-1)",
+      ]);
+      assertEquals(lexr.unrelSnt_ss_$._reprSorted_(), []);
+      assertEquals(lexr.abadnSnt_ss_$._reprSorted_(), []);
+      assertEquals(lexr._reusdSnt_2_ss_._reprSorted_(), [
+        "text[0-2,0-3)",
+        "text[1-2,1-3)",
+      ]);
+      assertEquals(lexr._abadnSnt_2_sa_._reprSorted_(), []);
     });
   });
 });

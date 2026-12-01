@@ -126,7 +126,10 @@ export const Pocusd_z = 2;
 export const ActivePRViewr_z = 1;
 /*80--------------------------------------------------------------------------*/
 
-export type PRItmFmt = "ref" | "txt" | "set" | "html" /* | "mdext" */;
+//jjjj TOCLEANUP
+// export type PRItmFmt = "ref" | "txt" | "set" | "html" | "mdext";
+// export type PRItmFmt = "ref" | "txt" | "set" | "html";
+export type PRItmFmt = "txt" | "set" | "html";
 /* alias_v */
 // export const vPRItmFmt
 /*80--------------------------------------------------------------------------*/

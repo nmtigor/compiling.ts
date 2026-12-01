@@ -4,10 +4,10 @@
  ******************************************************************************/
 
 import { INOUT } from "../../preNs.ts";
-import type { Id_t } from "../alias_v.ts";
 import type { uint } from "../alias.ts";
-import { assert } from "../util.ts";
+import type { ClassId, Id_t } from "../alias_v.ts";
 import "../jslang.ts";
+import { assert } from "../util.ts";
 /*80--------------------------------------------------------------------------*/
 
 export const enum LastUR {
@@ -18,9 +18,9 @@ export const enum LastUR {
 export class Unre<T extends {} | null> {
   static #ID = 0 as Id_t;
   readonly id = ++Unre.#ID as Id_t;
-  /** @final */
+  /** @final @const */
   get class_id() {
-    return `${this.constructor.name}_${this.id}`;
+    return `${this.constructor.name}_${this.id}` as ClassId;
   }
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 
@@ -108,11 +108,14 @@ export class Unre<T extends {} | null> {
     return this.i$ === this.i_0$ ? this.i$ : this.#loopMinusOne(this.i$);
   };
 
+  /** @const @param rhs_x */
   add(rhs_x: T): this {
     this.ary$[this.i$] = rhs_x;
     this.i$ = this.#loopPlusOne(this.i$);
     this.i_1$ = this.i$;
-    if (this.i_1$ === this.i_0$) this.i_0$ = this.#loopPlusOne(this.i_0$);
+    if (this.i_1$ === this.i_0$) {
+      this.i_0$ = this.#loopPlusOne(this.i_0$);
+    }
     this.lastUR$ = LastUR.forw;
     return this;
   }

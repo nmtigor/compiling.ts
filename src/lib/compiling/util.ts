@@ -554,8 +554,8 @@ export const enum ErrMsg {
 //jjjj TOCLEANUP
 // export type Err = ErrMsg | ErrRv;
 // /**
-//  * @constborrow @param lhs_x
-//  * @constborrow @param rhs_x
+//  * @headborrow @const @param lhs_x
+//  * @headborrow @const @param rhs_x
 //  */
 // export const errMsgEq = (lhs_x: Err, rhs_x: Err): boolean => {
 //   if (lhs_x === rhs_x) return true;

@@ -6,7 +6,7 @@
 import type { ERan, ERanr } from "@fe-edt/ERan.ts";
 import { g_eran_fac } from "@fe-edt/ERan.ts";
 import type { lnum_t, loff_t } from "../alias.ts";
-import type { Id_t } from "../alias_v.ts";
+import type { ClassId, Id_t } from "../alias_v.ts";
 import type { Line } from "./Line.ts";
 import type { Loc } from "./Loc.ts";
 import type { _OldInfo_, Err, ErrMsg } from "./util.ts";
@@ -21,13 +21,13 @@ console.assert(NErr_ >= 1);
 export abstract class Snt {
   static #ID = 0 as Id_t;
   readonly id = ++Snt.#ID as Id_t;
-  /** @final */
+  /** @final @const */
   get class() {
     return this.constructor.name;
   }
-  /** @final */
+  /** @final @const */
   get class_id() {
-    return `${this.class}_${this.id}`;
+    return `${this.class}_${this.id}` as ClassId;
   }
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 
@@ -182,7 +182,7 @@ export abstract class Snt {
 
   /** For testing only */
   toString() {
-    return this.class_id;
+    return `${this.class_id}`;
   }
 
   get _oldInfo_(): _OldInfo_ {

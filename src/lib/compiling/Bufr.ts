@@ -9,7 +9,7 @@ import { _TREE, DEBUG, INOUT } from "../../preNs.ts";
 import { Boor, LastCb_i, Moo } from "../Moo.ts";
 import type { BufrDir, lnum_t, uint, unum } from "../alias.ts";
 import { LnumMAX } from "../alias.ts";
-import type { Id_t, Ts_t } from "../alias_v.ts";
+import type { ClassId, Id_t, Ts_t } from "../alias_v.ts";
 import { assert, out } from "../util.ts";
 import { SortedIdo } from "../util/SortedSet.ts";
 import { Unre } from "../util/Unre.ts";
@@ -46,9 +46,9 @@ type RefreshP_ = {
 export class Bufr {
   static #ID = 0 as Id_t;
   readonly id = ++Bufr.#ID as Id_t;
-  /** @final */
+  /** @final @const */
   get class_id() {
-    return `${this.constructor.name}_${this.id}`;
+    return `${this.constructor.name}_${this.id}` as ClassId;
   }
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 

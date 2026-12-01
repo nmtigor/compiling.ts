@@ -4,7 +4,7 @@
  ******************************************************************************/
 
 import { DEBUG, INOUT } from "../../preNs.ts";
-import type { Id_t, Ts_t } from "../alias_v.ts";
+import type { ClassId, Id_t, Ts_t } from "../alias_v.ts";
 import { assert, out } from "../util.ts";
 import type { Tok } from "./alias.ts";
 import type { Bart } from "./Bart.ts";
@@ -21,9 +21,9 @@ import { SortedSn_id } from "./util.ts";
 export abstract class Pazr<T extends Tok = BaseTok> {
   static #ID = 0 as Id_t;
   readonly id = ++Pazr.#ID as Id_t;
-  /** @final */
+  /** @final @const */
   get class_id() {
-    return `${this.constructor.name}_${this.id}`;
+    return `${this.constructor.name}_${this.id}` as ClassId;
   }
   /*64||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*/
 

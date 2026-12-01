@@ -40,6 +40,7 @@
     "@fe-util/"       : "./util/",
     "@file-system-access": "./node_modules/@types/wicg-file-system-access/index.d.ts",
     "@hono/hono"      : "jsr:@hono/hono@^4.8.8",
+    "@navigation"     : "./src/3rd/navigation-api-types/index.d.ts",
     "@std/assert"     : "jsr:@std/assert@^1.0.13",
     "@std/cli"        : "jsr:@std/cli@^1.0.6",
     "@std/encoding"   : "jsr:@std/encoding@^1.0.5",
